@@ -1,0 +1,60 @@
+============================================================
+Noventura Games (NG) Web Sitesi — Hızlı Kullanım Rehberi
+============================================================
+
+1. TEK TIKLA AÇMA (Sunucu veya Kurulum Gerektirmez)
+------------------------------------------------------------
+- Windows:  SITE_AC.bat (veya doğrudan index.html)
+- macOS:    SITE_AC.command (veya doğrudan index.html)
+- Linux:    SITE_AC.sh (veya doğrudan index.html)
+
+2. ÖNE ÇIKAN ÖZELLİKLER VE SON GÜNCELLEMELER
+------------------------------------------------------------
+- Marka: Noventura Games (kısaltma: NG)
+- Yumuşak, gecikmesiz kart hover geçişleri (Oyunlarımız, Sıradaki
+  Adımlarımız, Yaklaşımımız, Block Master güncelleme ve indirme kartları)
+- Büyük kartlardan tam ekran temalı sayfa geçişi: Ana sayfadaki Block
+  Master veya Sıradaki Adımlarımız kartlarına tıklayınca kendi tema
+  renginde tam ekran başlık açılır, aşağı kaydırdıkça sayfa bilgileri
+  akıcı şekilde gelir (üst menü sekmeleri normal hızlı açılır; hem canlı
+  web sitesinde hem yerel file:// ZIP klasöründe çalışır)
+- İvmeli yumuşak sayfa kaydırma (fare tekerleği ve sayfa içi bağlantılar)
+- Kutusuz, sayfa kaydırıldıkça şekil/yön/konum değiştiren 3D blok
+  animasyonları (Anasayfa & Block Master)
+- Block Master sayfasında canlı etkileşimli BLAST 8x8, FALL ve 1v1
+  oynanış demosu
+- Yakında Gelecek Güncellemeler (internet üzerinden uzak mesafeli
+  çevrimiçi çok oyunculu, yeni oyun modları ve geliştirmeler)
+- Üst menüde Yardım'ın yanında Sıradaki Adımlarımız (Oyun
+  Güncellemeleri, Yeni Oyunlarımız ve Firma Geleceği alt sekmeleri)
+- 11 dil desteği üst çubuktaki özel dil menüsünde (TR, EN, 中文, HI, ES,
+  FR, AR-RTL, BN, PT, RU, UR-RTL)
+- Kompakt ve açılır/kapanır sağ ayarlar çekmecesi (10 Sistem Teması,
+  Oyun Temaları ve Bildirimler akordeonları)
+- Hesap açma ve hesap ayarları (Profil & Avatar, Şifre & Güvenlik, Çıkış
+  Yap / Hesabı Sil) üst menüdeki Hesap butonunun altında; hesap
+  açıldıktan sonra doğrudan buton altından açılır menüyle yönetilir
+- İnce üst kaydırma ilerleme çubuğu ve yumuşak "Yukarı dön" butonu
+- Erişilebilirlik Merkezi (sol alt Erişilebilirlik butonu / Alt+A):
+  Görme (yazı ölçeği %100-%145, yüksek kontrast, okunabilir aralık,
+  okuma kılavuzu, sesli okuma), Renk Körlüğü (Protanopi, Deuteranopi,
+  Tritanopi, Monokrom + renk dışı işaret ve blok sembolleri), Motor
+  (48px+ büyük tıklama alanları, hareketi azaltma, güçlü klavye odağı,
+  büyük imleç, 1.2 sn bekleyerek tıklama) ve İşitme (canlı görsel
+  altyazı çubuğu, görsel uyarı parlaması, uzun bildirim süresi)
+- Anasayfada sol ve sağ kenarlarda standart tam boy (üst menü altından
+  tabana kadar) reklam/vitrin şeritleri + sayfa içi tam genişlik bandı
+- Üst menüde İletişim sekmesi (Destek, Önerileriniz & Hatalar, Reklam
+  Seçenekleri ve Talepler):
+  * Hata Bildir (200 karakter sınır, site veya oyun seçimi, sohbet kutusu
+    ve görsel ekleme)
+  * Öneri Gönder (konu başı 100 karakter sınır, ilgili bölümler açılır
+    menüsü + her seçenek yanında + ekleme butonu, eklenen her konu için
+    ayrı mini sohbet kutusu ve görsel ekleme)
+  * Ad, e-posta, Android/iOS platform seçimi ve isteğe bağlı telefon modeli
+  * Talepler bölümü: gönderilen tüm kayıtlar, görseller ve ekip yanıtları
+- Üst menüde kayıtlı kullanıcılar için Bildirimler sekmesi (web sitesi ve
+  oyun gelişmeleri; giriş yapmamış kullanıcılara Giriş Yap uyarısı)
+- Site içi anlık arama (Ctrl+K) ve Block Master Beta APK doğrudan
+  indirme bağlantısı
+============================================================

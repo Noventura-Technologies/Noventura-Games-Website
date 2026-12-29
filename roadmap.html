@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="tr" data-root="./" data-page="roadmap" data-site-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sıradaki Adımlarımız — Noventura Games (NG)</title>
+  <meta name="description" content="Noventura Games (NG) Sıradaki Adımlarımız: Oyun Güncellemeleri, Yeni Oyunlarımız ve Firma Geleceği." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D1D1F'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='14' fill='%23FFFFFF' letter-spacing='-1'%3ENG%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css?v=20261229-1" />
+  <link rel="stylesheet" href="./css/base.css?v=20261229-1" />
+  <link rel="stylesheet" href="./css/sections.css?v=20261229-1" />
+  <link rel="stylesheet" href="./css/accessibility.css?v=20261229-1" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('ng_site_theme');
+      if (savedTheme) document.documentElement.setAttribute('data-site-theme', savedTheme);
+      var hasQueryIntro = window.location.search.indexOf('intro=roadmap') !== -1;
+      var raw = sessionStorage.getItem('ng_card_transition');
+      var hasStoreIntro = false;
+      if (raw && !window.location.hash) {
+        var data = JSON.parse(raw);
+        hasStoreIntro = Boolean(data && data.target === 'roadmap' && Date.now() - data.ts < 12000);
+      }
+      if ((hasQueryIntro || hasStoreIntro) && !window.location.hash) {
+        document.documentElement.classList.add('has-card-intro');
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div id="site-nav-mount"></div>
+
+  <main id="main-content">
+    <!-- FULL-SCREEN THEMED INTRO STAGE (ONLY WHEN ENTERING FROM LARGE CARD) -->
+    <section class="page-intro-stage page-intro-roadmap" id="page-intro-stage" aria-label="Sıradaki Adımlarımız giriş">
+      <div class="page-intro-sticky">
+        <div class="page-intro-center">
+          <div class="intro-roadmap-eyebrow">Noventura Games &bull; NG</div>
+          <div class="intro-roadmap-title" data-i18n="navNextSteps">Sıradaki Adımlarımız</div>
+          <p class="intro-roadmap-sub" data-i18n="roadmapTitle">Oyunlar, güncellemeler ve stüdyo geleceği.</p>
+        </div>
+
+        <button type="button" class="page-intro-scroll-cue" id="page-intro-scroll-btn">
+          <span data-i18n="introScrollCue">Keşfetmek için aşağı kaydır</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <div class="page-intro-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-head hero-enter" style="margin-bottom:0">
+          <div class="eyebrow" data-i18n="roadmapEyebrow">Sıradaki Adımlarımız</div>
+          <h1 class="display-title" data-i18n="roadmapTitle">Oyunlar, güncellemeler ve stüdyo geleceği.</h1>
+          <p class="lead-copy" data-i18n="roadmapLead">
+            Noventura Games (NG) için planlanan oyun güncellemeleri, yeni oyun projeleri ve firma hedeflerini başlıklar hâlinde inceleyin.
+          </p>
+
+          <div class="ns-tabs" role="tablist" aria-label="Sıradaki adımlar alt kategorileri">
+            <button type="button" class="ns-tab active" data-ns-filter="all" data-i18n="nsFilterAll">Tümü</button>
+            <button type="button" class="ns-tab" data-ns-filter="oyun-guncellemeleri" data-i18n="nsSubUpdates">Oyun Güncellemeleri</button>
+            <button type="button" class="ns-tab" data-ns-filter="yeni-oyunlarimiz" data-i18n="nsSubNewGames">Yeni Oyunlarımız</button>
+            <button type="button" class="ns-tab" data-ns-filter="firma-gelecegi" data-i18n="nsSubCompany">Firma Geleceği</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- SUB-SECTION 1: OYUN GÜNCELLEMELERİ -->
+      <section class="ns-section" id="oyun-guncellemeleri" data-ns-group="oyun-guncellemeleri">
+        <div class="ns-section-head reveal">
+          <div class="eyebrow">01 • Block Master</div>
+          <h2 data-i18n="nsSubUpdates">Oyun Güncellemeleri</h2>
+          <p class="body-copy" data-i18n="nsSubUpdatesDesc">
+            Block Master için yeni modlar, uzak mesafeli çevrimiçi çok oyunculu ve Beta geliştirmeleri.
+          </p>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="roadmap-card reveal">
+            <span class="roadmap-tag" data-i18n="bmUpd1Tag">Çok Oyunculu</span>
+            <h3 data-i18n="rmGameUpd1Title">İnternet Üzerinden Uzak Mesafeli Çok Oyunculu</h3>
+            <p data-i18n="rmGameUpd1Desc">
+              Block Master için yakında internet üzerinden uzaktaki oyuncularla çevrimiçi çok oyunculu karşılaşma altyapısı eklenecek.
+            </p>
+          </article>
+
+          <article class="roadmap-card reveal reveal-delay-1">
+            <span class="roadmap-tag" data-i18n="bmUpd2Tag">Yeni Modlar</span>
+            <h3 data-i18n="rmGameUpd2Title">Yeni Oyun Modları &amp; Mekanikler</h3>
+            <p data-i18n="rmGameUpd2Desc">
+              BLAST ve FALL modlarına ek olarak farklı strateji ve tempo sunan yeni oyun modları planlanıyor.
+            </p>
+          </article>
+
+          <article class="roadmap-card reveal reveal-delay-2">
+            <span class="roadmap-tag">Beta &rarr; 1.0</span>
+            <h3 data-i18n="rmGameUpd3Title">Beta → Tam Sürüm &amp; Mağaza Yayınları</h3>
+            <p data-i18n="rmGameUpd3Desc">
+              Beta testlerinden gelen geri bildirimlerle dengeleme, Google Play Store ve App Store tam sürüm yayını.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SUB-SECTION 2: YENİ OYUNLARIMIZ -->
+      <section class="ns-section" id="yeni-oyunlarimiz" data-ns-group="yeni-oyunlarimiz">
+        <div class="ns-section-head reveal">
+          <div class="eyebrow">02 • Katalog</div>
+          <h2 data-i18n="nsSubNewGames">Yeni Oyunlarımız</h2>
+          <p class="body-copy" data-i18n="nsSubNewGamesDesc">
+            Block Master sonrasında planlanan yeni oyun prototipleri ve tür genişlemesi.
+          </p>
+        </div>
+
+        <div class="roadmap-grid-2">
+          <article class="roadmap-card reveal">
+            <span class="roadmap-tag">Ar-Ge</span>
+            <h3 data-i18n="rmNewGame1Title">Yeni Oyun Prototipleri</h3>
+            <p data-i18n="rmNewGame1Desc">
+              Block Master sonrasında sade tasarım dili ve güçlü çekirdek oynanışa sahip yeni oyun türlerinin prototiplenmesi.
+            </p>
+          </article>
+
+          <article class="roadmap-card reveal reveal-delay-1">
+            <span class="roadmap-tag">Noventura Games</span>
+            <h3 data-i18n="rmNewGame2Title">Her Oyuna Özgü Kimlik</h3>
+            <p data-i18n="rmNewGame2Desc">
+              Kataloğa eklenecek her yeni yapım kendi görsel dünyası, canlı demosu ve doğrudan erişim sayfasıyla yayınlanacak.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SUB-SECTION 3: FİRMA GELECEĞİ -->
+      <section class="ns-section" id="firma-gelecegi" data-ns-group="firma-gelecegi">
+        <div class="ns-section-head reveal">
+          <div class="eyebrow">03 • Noventura Games (NG)</div>
+          <h2 data-i18n="nsSubCompany">Firma Geleceği</h2>
+          <p class="body-copy" data-i18n="nsSubCompanyDesc">
+            Noventura Games (NG) stüdyo büyümesi, çoklu platform hedefleri ve topluluk planları.
+          </p>
+        </div>
+
+        <div class="roadmap-grid-2">
+          <article class="roadmap-card reveal">
+            <span class="roadmap-tag">Platform</span>
+            <h3 data-i18n="rmFirm1Title">Noventura Games (NG) Çoklu Platform</h3>
+            <p data-i18n="rmFirm1Desc">
+              Android, iOS ve web ortamlarında daha geniş erişilebilirlik ve 11+ dil desteğiyle küresel oyuncu kitlesine ulaşma.
+            </p>
+          </article>
+
+          <article class="roadmap-card reveal reveal-delay-1">
+            <span class="roadmap-tag">Topluluk</span>
+            <h3 data-i18n="rmFirm2Title">Topluluk &amp; Şeffaf Geliştirme</h3>
+            <p data-i18n="rmFirm2Desc">
+              Oyuncu geri bildirimleriyle şekillenen açık güncellemeler; kesinleşmemiş tarih veya sahte vaat olmadan net ilerleme.
+            </p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- COMPACT AD / STUDIO PROMO SLOT -->
+    <section class="promo-slot-wrap reveal" aria-label="Vitrin ve reklam alanı">
+      <div class="container">
+        <div data-ad-slot="roadmap-mid"></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="./js/site-config.js?v=20261229-1"></script>
+  <script src="./js/i18n.js?v=20261229-1"></script>
+  <script src="./js/account.js?v=20261229-1"></script>
+  <script src="./js/search.js?v=20261229-1"></script>
+  <script src="./js/nav.js?v=20261229-1"></script>
+  <script src="./js/accessibility.js?v=20261229-1"></script>
+  <script src="./js/ads-slot.js?v=20261229-1"></script>
+  <script src="./js/motion.js?v=20261229-1"></script>
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('[data-ns-filter]'));
+      const secs = Array.from(document.querySelectorAll('[data-ns-group]'));
+      function applyFilter(target) {
+        tabs.forEach((b) => b.classList.toggle('active', b.getAttribute('data-ns-filter') === target));
+        secs.forEach((s) => {
+          const show = target === 'all' || s.getAttribute('data-ns-group') === target;
+          s.classList.toggle('is-hidden', !show);
+        });
+      }
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => applyFilter(btn.getAttribute('data-ns-filter') || 'all'));
+      });
+      function syncFromHash() {
+        const h = window.location.hash.replace('#', '');
+        if (['oyun-guncellemeleri', 'yeni-oyunlarimiz', 'firma-gelecegi'].includes(h)) {
+          applyFilter('all');
+          const el = document.getElementById(h);
+          if (el) {
+            setTimeout(() => {
+              if (window.GAMMA_SCROLL) window.GAMMA_SCROLL.scrollTo(el, 900);
+              else el.scrollIntoView({ behavior: 'smooth' });
+            }, 60);
+          }
+        }
+      }
+      window.addEventListener('hashchange', syncFromHash);
+      syncFromHash();
+    })();
+  </script>
+</body>
+</html>
