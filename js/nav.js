@@ -464,7 +464,7 @@
                 <div class="dd-col-label">${t('navQuickAccess')}</div>
                 <ul class="dd-list">
                   <li><a class="dd-link-sm" href="${resolvePath('games/block-master.html')}">${t('navGamePage')}</a></li>
-                  <li><a class="dd-link-sm" href="${resolvePath('games/block-master.html#canli-demo')}">${t('navLiveDemo')}</a></li>
+                  <li><a class="dd-link-sm" href="${resolvePath('games/block-master-play.html')}">${t('btnPlayBrowser')}</a></li>
                   <li><a class="dd-link-sm" href="${resolvePath('games/block-master.html#indir')}">${t('navDownloads')}</a></li>
                 </ul>
               </div>
@@ -487,7 +487,7 @@
               <div>
                 <div class="dd-col-label">Block Master</div>
                 <ul class="dd-list">
-                  <li><a class="dd-link-sm" href="${resolvePath('games/block-master.html#canli-demo')}">${t('navLiveDemo')}</a></li>
+                  <li><a class="dd-link-sm" href="${resolvePath('games/block-master-play.html')}">${t('btnPlayBrowser')}</a></li>
                   <li><a class="dd-link-sm" href="${resolvePath('games/block-master.html#modlar')}">${t('navModes')}</a></li>
                   <li><a class="dd-link-sm" href="${resolvePath('games/block-master.html#duello')}">${t('nav1v1')}</a></li>
                   <li><a class="dd-link-sm" href="${resolvePath('games/block-master.html#guncellemeler')}">${t('navUpcomingUpdates')}</a></li>
@@ -632,6 +632,7 @@
                   <div class="drawer-nav-links">
                     <a href="${resolvePath('index.html')}">${t('navHome')}</a>
                     <a href="${resolvePath('games/block-master.html')}">Block Master (Beta)</a>
+                    <a class="drawer-sub-link" href="${resolvePath('games/block-master-play.html')}">&rsaquo; ${t('btnPlayBrowser')}</a>
                     <a href="${resolvePath('about.html')}">${t('navAbout')}</a>
                     <a href="${resolvePath('help.html')}">${t('navHelp')}</a>
                     <a href="${resolvePath('contact.html')}">${t('navContact')}</a>
@@ -801,7 +802,7 @@
                 <div class="footer-col-title">${t('navGames')}</div>
                 <ul class="footer-links">
                   ${cfg.games.map((g) => `<li><a href="${resolvePath(g.pagePath)}">${g.name} (${g.stage || 'Beta'})</a></li>`).join('')}
-                  <li><a href="${resolvePath('games/block-master.html#canli-demo')}">${t('navLiveDemo')}</a></li>
+                  <li><a href="${resolvePath('games/block-master-play.html')}">${t('btnPlayBrowser')}</a></li>
                   <li><a href="${resolvePath('games/block-master.html#indir')}">${t('navDownloads')}</a></li>
                 </ul>
               </div>

@@ -1,0 +1,7 @@
+# Block Master — Authorized Digital Sellers (app-ads.txt)
+# Host this file at the root of your developer website listed in Google Play Console:
+# https://YOUR-DOMAIN.com/app-ads.txt
+#
+# Replace pub-0000000000000000 with your real Google AdMob Publisher ID
+# (found in AdMob Console -> Settings -> Account Information -> Publisher ID).
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

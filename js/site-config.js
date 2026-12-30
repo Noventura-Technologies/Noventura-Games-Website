@@ -62,8 +62,8 @@ window.GAMMA_CONFIG = {
         titleKey: 'adRailBmDemoTitle',
         descKey: 'adRailBmDemoDesc',
         highlightKeys: ['bmFeatBlast', 'bmFeatFall', 'bmFeat1v1'],
-        ctaKey: 'btnLiveDemo',
-        href: 'games/block-master.html#canli-demo',
+        ctaKey: 'btnPlayBrowser',
+        href: 'games/block-master-play.html',
         externalDownload: false,
         iconPath: 'assets/images/block-master-icon.png',
         accent: '#7DD3FC',
@@ -131,10 +131,23 @@ window.GAMMA_CONFIG = {
     ],
   },
 
-  // Anasayfa Orta Bölüm — Haberler, Duyurular & Site Bilgilendirme Merkezi (Reklam Değildir)
+  // Anasayfa Orta Bölüm — Kaldırılabilir Site ve Oyun Haberleri Şeridi
   newsroom: {
-    rotationIntervalMs: 8200,
+    rotationIntervalMs: 6800,
     items: [
+      {
+        id: 'news-bm-browser',
+        category: 'news',
+        visual: 'bm-demo',
+        tagKey: 'newsTagGame',
+        statusKey: 'newsStatusNew',
+        titleKey: 'newsBrowserTitle',
+        shortTitleKey: 'newsBrowserShort',
+        descKey: 'newsBrowserDesc',
+        cueKey: 'newsBrowserCue',
+        href: 'games/block-master-play.html',
+        accent: '#7DD3FC',
+      },
       {
         id: 'news-bm-updates',
         category: 'news',

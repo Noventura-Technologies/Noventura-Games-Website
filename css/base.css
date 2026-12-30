@@ -1415,540 +1415,297 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
 .reveal.is-revealed-done { transition-delay: 0s; }
 
 /* ==========================================================================
-   Editorial News, Announcements & Site Briefing Hub (Non-Ad Section)
+   Dismissible Theme-Native Site & Game News Strip (#bilgilendirme)
+   Minimal, calm, matches every site theme, cleanly removable via × button
    ========================================================================== */
 
 .newsroom-section {
   width: 100%;
-  padding: 20px 0 38px;
-  scroll-margin-top: 72px;
-}
-
-.newsroom-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 18px;
-}
-
-.newsroom-heading {
-  font-size: clamp(1.38rem, 2.5vw, 1.85rem);
-  font-weight: 700;
-  letter-spacing: -0.028em;
-  line-height: 1.18;
-  color: var(--text-primary);
-}
-
-.news-filter-pills {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border-radius: var(--radius-pill);
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border-hairline);
-}
-
-.news-filter-pill {
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  transition: background-color 0.24s var(--ease-silk), color 0.24s var(--ease-silk), box-shadow 0.24s var(--ease-silk);
-}
-
-.news-filter-pill:hover {
-  color: var(--text-primary);
-}
-
-.news-filter-pill.active {
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-/* Main Living Feathered Editorial Feature Stage */
-.news-hero-stage,
-.promo-slot-banner {
-  position: relative;
-  width: 100%;
-  min-height: 248px;
-  background-color: var(--bg-page);
+  padding: 18px 0 26px;
+  transition: opacity 0.36s var(--ease-silk), max-height 0.44s var(--ease-silk), padding 0.44s var(--ease-silk);
+  max-height: 260px;
   overflow: hidden;
-  animation: promoFade 0.6s var(--ease-silk) both;
 }
 
-.news-hero-stage::before,
-.news-hero-stage::after,
-.promo-slot-banner::before,
-.promo-slot-banner::after {
-  content: '';
-  position: absolute;
-  left: -2px;
-  right: -2px;
-  height: 50px;
-  z-index: 5;
+.newsroom-section.is-dismissed {
+  opacity: 0;
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
   pointer-events: none;
-  transition: background 0.36s var(--ease-apple);
-}
-.news-hero-stage::before,
-.promo-slot-banner::before {
-  top: -2px;
-  background: linear-gradient(
-    to bottom,
-    var(--bg-page) 0%,
-    var(--bg-page) 10%,
-    color-mix(in srgb, var(--bg-page) 64%, transparent) 46%,
-    transparent 100%
-  );
-}
-.news-hero-stage::after,
-.promo-slot-banner::after {
-  bottom: -2px;
-  background: linear-gradient(
-    to top,
-    var(--bg-page) 0%,
-    var(--bg-page) 10%,
-    color-mix(in srgb, var(--bg-page) 64%, transparent) 46%,
-    transparent 100%
-  );
 }
 
-.news-hero-hit,
-.promo-banner-hit {
+.ng-news-bar {
   position: relative;
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-height: 248px;
-  color: #FFFFFF;
-  text-decoration: none;
-  text-align: start;
-  cursor: pointer;
-  background: transparent;
-  padding: 0;
-  border: none;
-}
-
-.news-hero-hit::before,
-.news-hero-hit::after,
-.promo-banner-hit::before,
-.promo-banner-hit::after {
-  content: '';
-  position: absolute;
-  top: -2px;
-  bottom: -2px;
-  z-index: 5;
-  pointer-events: none;
-}
-.news-hero-hit::before,
-.promo-banner-hit::before {
-  left: -2px;
-  width: 36px;
-  background: linear-gradient(
-    to right,
-    var(--bg-page) 0%,
-    color-mix(in srgb, var(--bg-page) 56%, transparent) 42%,
-    transparent 100%
-  );
-}
-.news-hero-hit::after,
-.promo-banner-hit::after {
-  right: -2px;
-  width: clamp(80px, 12%, 148px);
-  background: linear-gradient(
-    to left,
-    var(--bg-page) 0%,
-    var(--bg-page) 12%,
-    color-mix(in srgb, var(--bg-page) 70%, transparent) 46%,
-    transparent 100%
-  );
-}
-[dir='rtl'] .news-hero-hit::before,
-[dir='rtl'] .promo-banner-hit::before {
-  width: clamp(80px, 12%, 148px);
-}
-[dir='rtl'] .news-hero-hit::after,
-[dir='rtl'] .promo-banner-hit::after {
-  width: 36px;
-}
-
-.promo-bg-img {
-  position: absolute;
-  inset: -4%;
-  width: 108%;
-  height: 108%;
-  object-fit: cover;
-  z-index: 0;
-  will-change: transform;
-  transform: translate3d(var(--ad-px, 0px), var(--ad-py, 0px), 0) scale(1.04);
-  animation: adBannerDrift 18s ease-in-out infinite alternate;
-  transition: transform 0.7s var(--ease-silk), filter 0.6s var(--ease-silk);
-}
-
-.news-hero-stage:hover .promo-bg-img,
-.promo-slot-banner:hover .promo-bg-img {
-  filter: brightness(1.08) saturate(1.08);
-}
-
-@keyframes adBannerDrift {
-  0% { transform: translate3d(calc(var(--ad-px, 0px) - 10px), calc(var(--ad-py, 0px) - 4px), 0) scale(1.03); }
-  100% { transform: translate3d(calc(var(--ad-px, 0px) + 12px), calc(var(--ad-py, 0px) + 5px), 0) scale(1.09); }
-}
-
-.ad-live-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.promo-bg-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 68% 120% at 18% 50%, rgba(7, 13, 26, 0.84) 0%, rgba(7, 13, 26, 0.52) 54%, rgba(7, 13, 26, 0.14) 100%),
-    linear-gradient(90deg, rgba(7, 13, 26, 0.8) 0%, rgba(7, 13, 26, 0.24) 64%, transparent 100%);
-}
-[dir='rtl'] .promo-bg-scrim {
-  background:
-    radial-gradient(ellipse 68% 120% at 82% 50%, rgba(7, 13, 26, 0.84) 0%, rgba(7, 13, 26, 0.52) 54%, rgba(7, 13, 26, 0.14) 100%),
-    linear-gradient(270deg, rgba(7, 13, 26, 0.8) 0%, rgba(7, 13, 26, 0.24) 64%, transparent 100%);
-}
-
-.news-hero-inner,
-.promo-slot-card {
-  position: relative;
-  z-index: 6;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding-top: 52px;
-  padding-bottom: 56px;
-  padding-inline: 32px;
-}
-
-@keyframes promoFade {
-  from { opacity: 0.42; }
-  to { opacity: 1; }
-}
-
-.news-hero-copy,
-.promo-slot-copy {
-  min-width: 0;
-  max-width: 580px;
-}
-
-.news-hero-meta,
-.promo-slot-meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.news-hero-tag {
-  color: var(--slide-accent, #7DD3FC);
-  text-shadow: 0 0 18px color-mix(in srgb, var(--slide-accent, #7DD3FC) 45%, transparent);
-}
-
-.news-hero-status,
-.promo-slot-badge {
-  color: rgba(226, 236, 250, 0.68);
-}
-
-.promo-meta-dot {
-  color: rgba(226, 236, 250, 0.35);
-}
-
-.news-hero-title,
-.promo-slot-title {
-  font-size: clamp(1.24rem, 2.2vw, 1.62rem);
-  font-weight: 700;
-  letter-spacing: -0.026em;
-  line-height: 1.2;
-  margin-top: 9px;
-  background: linear-gradient(180deg, #FFFFFF 20%, rgba(214, 229, 250, 0.88) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 3px 16px rgba(4, 10, 24, 0.68));
-}
-
-.news-hero-desc,
-.promo-slot-desc {
-  font-size: 0.9rem;
-  line-height: 1.56;
-  color: rgba(222, 232, 246, 0.84);
-  margin-top: 7px;
-  max-width: 510px;
-  text-shadow: 0 2px 12px rgba(4, 10, 24, 0.58);
-}
-
-.news-inline-cue {
-  margin-top: 14px;
-  font-size: 0.82rem;
-}
-
-/* Prev/Next Editorial Counter Controls tucked cleanly on lower-right */
-.news-nav-controls {
-  position: absolute;
-  inset-inline-end: 36px;
-  bottom: 42px;
-  z-index: 7;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 6px;
-  border-radius: var(--radius-pill);
-  background-color: rgba(8, 14, 28, 0.44);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.news-nav-btn {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  color: rgba(241, 245, 249, 0.86);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-.news-nav-btn:hover {
-  background-color: rgba(255, 255, 255, 0.16);
-  color: #FFFFFF;
-}
-
-.news-nav-counter {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: rgba(226, 236, 250, 0.82);
-  padding: 0 4px;
-  letter-spacing: 0.04em;
-}
-
-/* Interactive Story Selector Strip below Featured Briefing */
-.news-story-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.news-story-tab {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 13px 14px 14px;
-  border-radius: 14px;
-  background-color: var(--bg-subtle);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 20px;
+  padding: 15px 18px 17px 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  text-align: start;
-  overflow: hidden;
-  transition:
-    background-color 0.28s var(--ease-silk),
-    border-color 0.28s var(--ease-silk),
-    transform 0.28s var(--ease-silk),
-    box-shadow 0.28s var(--ease-silk);
-}
-
-.news-story-tab:hover {
-  background-color: var(--bg-surface);
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
-}
-
-.news-story-tab.is-active {
-  background-color: var(--bg-surface);
-  border-color: var(--border-strong);
   box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition: border-color 0.35s var(--ease-silk), box-shadow 0.35s var(--ease-silk), background-color 0.35s var(--ease-silk);
 }
 
-.news-tab-progress {
+.ng-news-bar:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.ng-news-progress {
   position: absolute;
-  top: 0;
   left: 0;
   right: 0;
-  height: 2.5px;
-  background-color: transparent;
-  overflow: hidden;
-}
-
-.news-story-tab.is-active .news-tab-progress {
+  bottom: 0;
+  height: 2px;
   background-color: var(--border-hairline);
+  pointer-events: none;
 }
 
-.news-tab-progress span {
+.ng-news-progress span {
   display: block;
   width: 100%;
   height: 100%;
-  background-color: var(--accent);
-  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
   transform-origin: left center;
+  animation: ngNewsFill var(--rot-ms, 6800ms) linear forwards;
 }
-[dir='rtl'] .news-tab-progress span {
-  transform-origin: right center;
+[dir='rtl'] .ng-news-progress span { transform-origin: right center; }
+.ng-news-bar.is-paused .ng-news-progress span { animation-play-state: paused; }
+
+@keyframes ngNewsFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
-.news-story-tab.is-active .news-tab-progress span {
-  animation: adSegFill var(--rot-ms, 8200ms) linear forwards;
-}
-
-.is-paused .news-story-tab.is-active .news-tab-progress span {
-  animation-play-state: paused;
-}
-
-.news-tab-meta {
-  display: flex;
+.ng-news-badge {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  width: 100%;
-}
-
-.news-tab-tag {
-  font-size: 0.64rem;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-tertiary);
+  white-space: nowrap;
 }
 
-.news-story-tab.is-active .news-tab-tag {
-  color: var(--accent);
+.ng-news-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  flex-shrink: 0;
 }
 
-.news-tab-idx {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: var(--text-tertiary);
-  opacity: 0.72;
+.ng-news-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  text-align: start;
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  animation: ngNewsFade 0.42s var(--ease-silk) both;
 }
 
-.news-tab-title {
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1.34;
-  color: var(--text-secondary);
+@keyframes ngNewsFade {
+  from { opacity: 0.25; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ng-news-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ng-news-title {
+  font-size: 0.94rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: color 0.22s ease;
 }
 
-.news-story-tab:hover .news-tab-title,
-.news-story-tab.is-active .news-tab-title {
+.ng-news-link:hover .ng-news-title {
+  color: var(--accent);
+}
+
+.ng-news-cue {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ng-news-desc {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ng-news-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ng-news-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-inline-end: 4px;
+}
+
+.ng-news-dot-btn {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background-color: var(--border-strong);
+  transition: width 0.28s var(--ease-silk), background-color 0.28s var(--ease-silk);
+}
+
+.ng-news-dot-btn.is-active {
+  width: 18px;
+  background-color: var(--accent);
+}
+
+.ng-news-ctrl {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.ng-news-ctrl:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.ng-news-dismiss {
+  margin-inline-start: 4px;
+  color: var(--text-tertiary);
+  background: transparent;
+  border-color: transparent;
+}
+
+.ng-news-dismiss:hover {
+  background-color: var(--bg-subtle);
   color: var(--text-primary);
 }
 
-/* Foreground volumetric light veil unifying embedded typography with the 3D scene */
+.ad-inline-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: var(--slide-accent, #7DD3FC);
+  text-shadow: 0 2px 12px rgba(4, 10, 24, 0.75);
+  transition: color 0.3s ease;
+}
+.ad-cue-arrow {
+  display: inline-block;
+  font-size: 0.85em;
+  transition: transform 0.34s var(--ease-silk);
+}
+.ad-rail-hit:hover .ad-inline-cue { color: #FFFFFF; }
+.ad-rail-hit:hover .ad-cue-arrow { transform: translate(3px, -2.5px); }
+
 .ad-foreground-sheen {
   position: absolute;
   inset: 0;
   z-index: 4;
   pointer-events: none;
-  mix-blend-mode: screen;
-  background:
-    radial-gradient(circle at 24% 80%, color-mix(in srgb, var(--accent) 20%, transparent) 0%, transparent 56%),
-    linear-gradient(118deg, transparent 36%, rgba(220, 238, 255, 0.08) 50%, transparent 64%);
-  background-size: 100% 100%, 240% 100%;
-  animation: adSheenSweep 9.5s ease-in-out infinite;
+  background: linear-gradient(
+    118deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.05) 48%,
+    rgba(255, 255, 255, 0.01) 60%,
+    transparent 76%
+  );
+  background-size: 240% 240%;
+  animation: adSheenSweep 15s ease-in-out infinite alternate;
 }
 
 @keyframes adSheenSweep {
-  0%, 100% { background-position: 0 0, -120% 0; }
-  50% { background-position: 0 0, 140% 0; }
+  0% { background-position: 0% 20%; opacity: 0.45; }
+  100% { background-position: 100% 80%; opacity: 0.85; }
 }
 
-/* Ultra-thin editorial hairline progress bar (for side rails) */
 .rail-seg {
   flex: 1;
-  height: 14px;
-  display: flex;
-  align-items: center;
-  padding: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.rail-seg span {
-  position: relative;
-  display: block;
-  width: 100%;
   height: 2px;
-  border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.24);
+  border-radius: 99px;
+  background-color: rgba(255, 255, 255, 0.22);
   overflow: hidden;
+  padding: 0;
 }
-
+.rail-seg span {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
 .rail-seg.active span::after {
   content: '';
   position: absolute;
   inset: 0;
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: var(--slide-accent, #7DD3FC);
   transform-origin: left center;
-  animation: adSegFill var(--rot-ms, 7200ms) linear forwards;
+  animation: adSegFill var(--rot-ms, 7600ms) linear forwards;
 }
-[dir='rtl'] .rail-seg.active span::after {
-  transform-origin: right center;
-}
-
-.is-paused .rail-seg.active span::after {
-  animation-play-state: paused;
-}
+[dir='rtl'] .rail-seg.active span::after { transform-origin: right center; }
 
 @keyframes adSegFill {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
 
-/* Inline Editorial Click Cue (NO button box — lives directly inside the artwork) */
-.ad-inline-cue {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--slide-accent, #E2ECFF);
-  text-shadow: 0 2px 10px rgba(4, 10, 24, 0.65);
-  transition: color 0.28s var(--ease-silk), opacity 0.28s var(--ease-silk);
-}
-
-.ad-cue-arrow {
-  flex-shrink: 0;
-  transition: transform 0.34s var(--ease-silk);
-}
-
-.ad-rail-hit:hover .ad-inline-cue,
-.news-hero-hit:hover .ad-inline-cue,
-.promo-banner-hit:hover .ad-inline-cue {
-  color: #FFFFFF;
-}
-
-.ad-rail-hit:hover .ad-cue-arrow,
-.news-hero-hit:hover .ad-cue-arrow,
-.promo-banner-hit:hover .ad-cue-arrow {
-  transform: translate(3px, -2.5px);
+@media (max-width: 780px) {
+  .ng-news-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 14px 14px 16px;
+    gap: 10px 12px;
+  }
+  .ng-news-badge { grid-column: 1; justify-self: start; }
+  .ng-news-actions { grid-column: 2; grid-row: 1; }
+  .ng-news-link { grid-column: 1 / -1; grid-row: 2; }
+  .ng-news-title,
+  .ng-news-desc { white-space: normal; }
+  .ng-news-dots { display: none; }
 }
 
 /* ==========================================================================
-   Living Page-Integrated Skyscraper Side Columns (Directly Clickable)
-   Feathered edge dissolves smoothly into var(--bg-page) across all 10 themes!
+   Seamless Ambient Skyscraper Side Ad Rails (Directly Clickable)
+   True optical alpha-mask feathering — melts invisibly into ANY light/dark theme!
    ========================================================================== */
 
 :root {
@@ -1961,7 +1718,7 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
 
 @media (min-width: 1360px) {
   html[data-page='home'] {
-    --rail-w: 172px;
+    --rail-w: 178px;
   }
 
   html[data-page='home']:not(.rail-left-hidden) main,
@@ -1973,7 +1730,6 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
     padding-inline-end: var(--rail-w);
   }
 
-  /* Keep floating Accessibility & Back-to-Top buttons cleanly inside the center stage */
   html[data-page='home']:not(.rail-left-hidden) .a11y-fab {
     inset-inline-start: calc(var(--rail-w) + 18px);
   }
@@ -1989,8 +1745,9 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
     bottom: 0;
     width: var(--rail-w);
     z-index: 60;
-    background-color: var(--bg-page);
+    background-color: transparent;
     overflow: hidden;
+    pointer-events: auto;
   }
   .ad-rail.is-dismissed {
     display: none;
@@ -2002,89 +1759,57 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
     inset-inline-end: 0;
   }
 
-  /* Seamless top & inner-edge atmospheric dissolves into var(--bg-page) — zero artificial slab edge! */
-  .ad-rail::before {
-    content: '';
-    position: absolute;
-    top: -2px;
-    left: -2px;
-    right: -2px;
-    height: 34px;
-    z-index: 5;
-    pointer-events: none;
-    background: linear-gradient(
-      to bottom,
-      var(--bg-page) 0%,
-      var(--bg-page) 10%,
-      color-mix(in srgb, var(--bg-page) 56%, transparent) 48%,
-      transparent 100%
-    );
+  /* Optical alpha-mask feathering on the rail itself so artwork dissolves seamlessly into var(--bg-page) */
+  .ad-rail-left .ad-rail-inner {
+    -webkit-mask-image:
+      linear-gradient(to right, #000 0%, #000 54%, rgba(0, 0, 0, 0.72) 74%, rgba(0, 0, 0, 0.24) 89%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 4%, #000 10%, #000 94%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, #000 0%, #000 54%, rgba(0, 0, 0, 0.72) 74%, rgba(0, 0, 0, 0.24) 89%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 4%, #000 10%, #000 94%, transparent 100%);
+    mask-composite: intersect;
   }
 
-  .ad-rail::after {
-    content: '';
-    position: absolute;
-    top: -2px;
-    bottom: -2px;
-    width: 40px;
-    z-index: 5;
-    pointer-events: none;
+  .ad-rail-right .ad-rail-inner {
+    -webkit-mask-image:
+      linear-gradient(to left, #000 0%, #000 54%, rgba(0, 0, 0, 0.72) 74%, rgba(0, 0, 0, 0.24) 89%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 4%, #000 10%, #000 94%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to left, #000 0%, #000 54%, rgba(0, 0, 0, 0.72) 74%, rgba(0, 0, 0, 0.24) 89%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 4%, #000 10%, #000 94%, transparent 100%);
+    mask-composite: intersect;
   }
 
-  .ad-rail-left::after {
-    inset-inline-end: -2px;
-    background: linear-gradient(
-      to left,
-      var(--bg-page) 0%,
-      var(--bg-page) 8%,
-      color-mix(in srgb, var(--bg-page) 70%, transparent) 32%,
-      color-mix(in srgb, var(--bg-page) 22%, transparent) 66%,
-      transparent 100%
-    );
+  [dir='rtl'] .ad-rail-left .ad-rail-inner {
+    -webkit-mask-image:
+      linear-gradient(to left, #000 0%, #000 54%, rgba(0, 0, 0, 0.72) 74%, rgba(0, 0, 0, 0.24) 89%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 4%, #000 10%, #000 94%, transparent 100%);
+    mask-image:
+      linear-gradient(to left, #000 0%, #000 54%, rgba(0, 0, 0, 0.72) 74%, rgba(0, 0, 0, 0.24) 89%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 4%, #000 10%, #000 94%, transparent 100%);
   }
 
-  .ad-rail-right::after {
-    inset-inline-start: -2px;
-    background: linear-gradient(
-      to right,
-      var(--bg-page) 0%,
-      var(--bg-page) 8%,
-      color-mix(in srgb, var(--bg-page) 70%, transparent) 32%,
-      color-mix(in srgb, var(--bg-page) 22%, transparent) 66%,
-      transparent 100%
-    );
-  }
-
-  [dir='rtl'] .ad-rail-left::after {
-    background: linear-gradient(
-      to right,
-      var(--bg-page) 0%,
-      color-mix(in srgb, var(--bg-page) 70%, transparent) 30%,
-      color-mix(in srgb, var(--bg-page) 22%, transparent) 66%,
-      transparent 100%
-    );
-  }
-
-  [dir='rtl'] .ad-rail-right::after {
-    background: linear-gradient(
-      to left,
-      var(--bg-page) 0%,
-      color-mix(in srgb, var(--bg-page) 70%, transparent) 30%,
-      color-mix(in srgb, var(--bg-page) 22%, transparent) 66%,
-      transparent 100%
-    );
+  [dir='rtl'] .ad-rail-right .ad-rail-inner {
+    -webkit-mask-image:
+      linear-gradient(to right, #000 0%, #000 54%, rgba(0, 0, 0, 0.72) 74%, rgba(0, 0, 0, 0.24) 89%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 4%, #000 10%, #000 94%, transparent 100%);
+    mask-image:
+      linear-gradient(to right, #000 0%, #000 54%, rgba(0, 0, 0, 0.72) 74%, rgba(0, 0, 0, 0.24) 89%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 4%, #000 10%, #000 94%, transparent 100%);
   }
 }
 
 @media (min-width: 1440px) {
   html[data-page='home'] {
-    --rail-w: 190px;
+    --rail-w: 196px;
   }
 }
 
 @media (min-width: 1640px) {
   html[data-page='home'] {
-    --rail-w: 210px;
+    --rail-w: 218px;
   }
 }
 
@@ -2093,8 +1818,14 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background-color: #08101E;
-  animation: promoFade 0.65s var(--ease-silk) both;
+  background-color: #07101E;
+  opacity: 0.9;
+  transition: opacity 0.45s var(--ease-silk);
+  animation: ngNewsFade 0.65s var(--ease-silk) both;
+}
+
+.ad-rail:hover .ad-rail-inner {
+  opacity: 1;
 }
 
 .ad-rail-hit {
@@ -2116,25 +1847,35 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
 
 .ad-rail-bg-img {
   position: absolute;
-  inset: -4%;
-  width: 108%;
-  height: 108%;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center 20%;
   z-index: 0;
   will-change: transform;
   transform: translate3d(var(--ad-px, 0px), var(--ad-py, 0px), 0) scale(1.06);
-  animation: adRailBreathe 16s ease-in-out infinite alternate;
-  transition: transform 0.7s var(--ease-silk), filter 0.55s var(--ease-silk);
+  animation: adRailBreathe 18s ease-in-out infinite alternate;
+  transition: transform 0.72s var(--ease-silk), filter 0.6s var(--ease-silk);
+  filter: brightness(0.94) saturate(1.04);
 }
 
 .ad-rail-inner:hover .ad-rail-bg-img {
-  filter: brightness(1.08) saturate(1.08);
+  filter: brightness(1.06) saturate(1.1);
 }
 
 @keyframes adRailBreathe {
   0% { transform: translate3d(calc(var(--ad-px, 0px) - 3px), calc(var(--ad-py, 0px) - 8px), 0) scale(1.05); }
-  100% { transform: translate3d(calc(var(--ad-px, 0px) + 3px), calc(var(--ad-py, 0px) + 10px), 0) scale(1.12); }
+  100% { transform: translate3d(calc(var(--ad-px, 0px) + 3px), calc(var(--ad-py, 0px) + 10px), 0) scale(1.11); }
+}
+
+.ad-live-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .ad-rail-scrim {
@@ -2143,82 +1884,86 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
   z-index: 2;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 140% 55% at 50% 94%, rgba(6, 11, 22, 0.9) 0%, rgba(6, 11, 22, 0.56) 52%, transparent 100%),
-    linear-gradient(180deg, rgba(6, 11, 22, 0.42) 0%, transparent 18%, transparent 52%, rgba(6, 11, 22, 0.84) 100%);
+    radial-gradient(ellipse 140% 56% at 46% 92%, rgba(5, 10, 22, 0.92) 0%, rgba(5, 10, 22, 0.56) 54%, transparent 100%),
+    linear-gradient(180deg, rgba(5, 10, 22, 0.44) 0%, transparent 20%, transparent 50%, rgba(5, 10, 22, 0.86) 100%);
 }
 
 .ad-rail-top-label {
   position: relative;
   z-index: 3;
-  padding: 16px 34px 0 13px;
+  padding: 22px 36px 0 13px;
 }
 .ad-rail-right .ad-rail-top-label {
-  padding: 16px 34px 0 22px;
+  padding: 22px 14px 0 38px;
 }
 
 .ad-rail-kicker {
-  font-size: 0.54rem;
+  font-size: 0.52rem;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(232, 240, 252, 0.62);
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+  color: rgba(232, 240, 252, 0.58);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
 }
 
 .ad-ext-kicker {
   position: absolute;
-  top: 14px;
+  top: 20px;
   inset-inline-start: 14px;
   z-index: 6;
 }
 
 .rail-dismiss-btn {
   position: absolute;
-  top: 12px;
-  inset-inline-end: 14px;
+  top: 18px;
+  inset-inline-end: 26px;
   z-index: 7;
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: transparent;
-  color: rgba(236, 244, 255, 0.54);
+  background: rgba(6, 12, 24, 0.32);
+  backdrop-filter: blur(6px);
+  color: rgba(236, 244, 255, 0.58);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.22s ease, color 0.22s ease;
+  opacity: 0.55;
+  transition: opacity 0.24s ease, background-color 0.24s ease, color 0.24s ease;
 }
-.ad-rail-left .rail-dismiss-btn {
-  inset-inline-end: 20px;
+.ad-rail-right .rail-dismiss-btn {
+  inset-inline-end: 12px;
+}
+.ad-rail:hover .rail-dismiss-btn {
+  opacity: 1;
 }
 .rail-dismiss-btn:hover {
-  background-color: rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.2);
   color: #FFFFFF;
 }
 
-/* Art-directed embedded typography inside the lower depth of the visual */
 .ad-rail-embedded {
   position: relative;
   z-index: 3;
   margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  padding: 16px 24px 36px 14px;
+  gap: 6px;
+  padding: 16px 38px 42px 14px;
 }
 .ad-rail-right .ad-rail-embedded {
-  padding: 16px 14px 36px 24px;
+  padding: 16px 14px 42px 38px;
 }
 
 .ad-rail-tag {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   font-weight: 800;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--slide-accent, #7DD3FC);
-  text-shadow: 0 0 16px color-mix(in srgb, var(--slide-accent, #7DD3FC) 42%, transparent);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--slide-accent, #7DD3FC) 46%, transparent);
 }
 
 .ad-tag-bar {
@@ -2231,40 +1976,37 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
 }
 
 .ad-rail-title {
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   font-weight: 700;
-  line-height: 1.22;
-  letter-spacing: -0.022em;
-  background: linear-gradient(180deg, #FFFFFF 22%, rgba(212, 228, 250, 0.86) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 3px 14px rgba(4, 10, 24, 0.72));
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: #F8FBFF;
+  text-shadow: 0 3px 14px rgba(4, 10, 24, 0.78);
 }
 
 .ad-rail-desc {
-  font-size: 0.73rem;
+  font-size: 0.71rem;
   line-height: 1.48;
-  color: rgba(218, 230, 246, 0.78);
-  text-shadow: 0 2px 10px rgba(4, 10, 24, 0.6);
+  color: rgba(218, 232, 248, 0.82);
+  text-shadow: 0 2px 10px rgba(4, 10, 24, 0.65);
 }
 
 .ad-rail-embedded .ad-inline-cue {
-  margin-top: 5px;
+  margin-top: 4px;
 }
 
 .ad-rail-progress {
   position: absolute;
   left: 14px;
-  right: 24px;
-  bottom: 12px;
+  right: 40px;
+  bottom: 20px;
   z-index: 7;
   display: flex;
   align-items: center;
   gap: 5px;
 }
 .ad-rail-right .ad-rail-progress {
-  left: 24px;
+  left: 40px;
   right: 14px;
 }
 
@@ -2287,7 +2029,7 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
 html[data-a11y-motion='reduce'] .ad-rail-bg-img,
 html[data-a11y-motion='reduce'] .promo-bg-img,
 html[data-a11y-motion='reduce'] .ad-foreground-sheen,
-html[data-a11y-motion='reduce'] .news-story-tab.is-active .news-tab-progress span,
+html[data-a11y-motion='reduce'] .ng-news-progress span,
 html[data-a11y-motion='reduce'] .rail-seg.active span::after {
   animation: none !important;
 }
@@ -2489,20 +2231,21 @@ html[data-a11y-motion='reduce'] .rail-seg.active span::after {
    Responsive
    ========================================================================== */
 
-@media (max-width: 1160px) {
+@media (max-width: 1220px) {
+  .nav-inner { padding: 0 16px; gap: 8px; }
+  .brand-link { font-size: 0.9rem; gap: 7px; }
   .nav-trigger { padding: 0 7px; font-size: 0.8rem; }
   .nav-trigger.is-current::after { left: 7px; right: 7px; }
-  .nav-account-name { max-width: 64px; }
+  .nav-account-name,
+  .nav-account-btn .nav-chevron { display: none; }
+  .nav-account-btn { width: 34px; padding: 0; }
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1100px) {
   .nav-tabs,
   .nav-curtain,
   .nav-backdrop { display: none !important; }
   .drawer-mobile-nav { display: block; }
-  .nav-account-name,
-  .nav-account-btn .nav-chevron { display: none; }
-  .nav-account-btn { width: 34px; padding: 0; }
 }
 
 @media (max-width: 960px) {

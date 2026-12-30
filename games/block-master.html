@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Block Master (Beta) — Noventura Games</title>
-  <meta name="description" content="Block Master (Beta): 8×8 BLAST bulmaca, FALL arcade, 1v1 ve canlı oynanış demosu. Noventura Games (NG) tarafından." />
+  <meta name="description" content="Block Master (Beta): 8×8 BLAST bulmaca, FALL arcade, 1v1 ve tarayıcıda anında oyna. Noventura Games (NG) tarafından." />
   <link rel="icon" type="image/png" href="../assets/images/block-master-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rubik:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/tokens.css?v=20261229-1" />
-  <link rel="stylesheet" href="../css/base.css?v=20261229-1" />
-  <link rel="stylesheet" href="../css/sections.css?v=20261229-1" />
-  <link rel="stylesheet" href="../css/game-block-master.css?v=20261229-1" />
-  <link rel="stylesheet" href="../css/accessibility.css?v=20261229-1" />
+  <link rel="stylesheet" href="../css/tokens.css?v=20261230-3" />
+  <link rel="stylesheet" href="../css/base.css?v=20261230-3" />
+  <link rel="stylesheet" href="../css/sections.css?v=20261230-3" />
+  <link rel="stylesheet" href="../css/game-block-master.css?v=20261230-3" />
+  <link rel="stylesheet" href="../css/accessibility.css?v=20261230-3" />
   <style>html.has-card-intro,html.has-card-intro body{background:#0B1528!important}</style>
   <script>
     try {
@@ -88,7 +88,10 @@
 
             <div class="bm-hero-actions">
               <a href="#indir" class="btn btn-primary" id="bm-hero-download" data-i18n="btnDownload">İndir</a>
-              <a href="#canli-demo" class="btn btn-secondary" id="bm-hero-demo" data-i18n="btnLiveDemo">Canlı Demo</a>
+              <a href="./block-master-play.html" class="btn btn-secondary" id="bm-hero-play">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.2 2.7a.8.8 0 0 1 1.22-.68l8.1 5.3a.8.8 0 0 1 0 1.36l-8.1 5.3A.8.8 0 0 1 4.2 13.3V2.7z"/></svg>
+                <span data-i18n="btnPlayBrowser">Tarayıcıda Oyna</span>
+              </a>
               <a href="#modlar" class="text-link" id="bm-hero-modes">
                 <span data-i18n="bmBtnModes">Oynanışı İncele</span>
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -130,20 +133,20 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE LIVE GAMEPLAY & MODES DEMO -->
+    <!-- INTERACTIVE IN-GAME SHOWCASE & PLAY IN BROWSER -->
     <section class="section-pad-sm" id="canli-demo">
       <div class="container">
         <div class="section-head reveal">
-          <div class="eyebrow" data-i18n="demoEyebrow">Canlı Demo</div>
-          <h2 class="section-title" data-i18n="demoTitle">Oyun modlarını canlı dene.</h2>
+          <div class="eyebrow" data-i18n="demoEyebrow">Tarayıcıda Dene</div>
+          <h2 class="section-title" data-i18n="demoTitle">Oyun modlarını hemen dene.</h2>
           <p class="lead-copy" data-i18n="demoLead">
-            BLAST, FALL ve 1v1 oynanış ritmini doğrudan tarayıcıda gerçek zamanlı olarak önizleyebilirsin.
+            BLAST, FALL ve 1v1 mekaniklerini oyun içi kalitede hemen dene ya da tam sürümü tarayıcında aç.
           </p>
         </div>
 
         <div class="bm-demo-shell reveal">
           <div>
-            <div class="bm-demo-tabs" role="tablist" aria-label="Canlı demo oyun modları">
+            <div class="bm-demo-tabs" role="tablist" aria-label="Oyun modları">
               <button type="button" class="bm-demo-tab active" data-demo-mode="blast" id="demo-tab-blast" data-i18n="demoTabBlast">BLAST 8×8</button>
               <button type="button" class="bm-demo-tab" data-demo-mode="fall" id="demo-tab-fall" data-i18n="demoTabFall">FALL</button>
               <button type="button" class="bm-demo-tab" data-demo-mode="duel" id="demo-tab-1v1" data-i18n="demoTab1v1">1v1</button>
@@ -160,18 +163,25 @@
               </div>
               <div class="bm-hud-box">
                 <div class="bm-hud-label" data-i18n="demoComboLabel">Kombo</div>
-                <div class="bm-hud-val" id="bm-demo-combo">x1</div>
+                <div class="bm-hud-val" id="bm-demo-combo">×1</div>
               </div>
             </div>
 
             <p class="bm-demo-hint" id="bm-demo-hint" data-i18n="demoHintBlast">
-              Tahtadaki boş bir kareye tıklayarak da blok yerleştirebilirsin.
+              Alttaki 3 parçadan birini seçip 8×8 tahtaya sürükle veya tıkla; satır ve sütunları patlat.
             </p>
 
             <div class="bm-demo-controls">
               <button type="button" class="btn btn-primary btn-sm" id="bm-demo-auto" data-i18n="demoBtnPause">Duraklat</button>
               <button type="button" class="btn btn-secondary btn-sm" id="bm-demo-step" data-i18n="demoBtnStep">Hamle Yap</button>
               <button type="button" class="btn btn-secondary btn-sm" id="bm-demo-reset" data-i18n="demoBtnReset">Sıfırla</button>
+              <button type="button" class="bm-sound-btn" id="bm-demo-sound" aria-pressed="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                <span data-i18n="demoSoundLabel">Ses</span>
+              </button>
             </div>
 
             <!-- Interactive Mini FALL Steering Controls -->
@@ -181,10 +191,17 @@
               <button type="button" class="bm-fall-key" id="bm-fall-right" aria-label="Sağa">&#8594;</button>
               <button type="button" class="bm-fall-key" id="bm-fall-drop" aria-label="Hızlı indir">&#8595;</button>
             </div>
+
+            <div class="bm-demo-controls" style="margin-top:16px">
+              <a href="./block-master-play.html" class="btn btn-primary" id="bm-demo-fullscreen-play">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.2 2.7a.8.8 0 0 1 1.22-.68l8.1 5.3a.8.8 0 0 1 0 1.36l-8.1 5.3A.8.8 0 0 1 4.2 13.3V2.7z"/></svg>
+                <span data-i18n="btnPlayFullscreen">Tarayıcıda Tam Ekran Oyna</span>
+              </a>
+            </div>
           </div>
 
           <div class="bm-demo-stage">
-            <canvas id="bm-demo-canvas" aria-label="Block Master canlı oynanış demosu"></canvas>
+            <canvas id="bm-demo-canvas" aria-label="Block Master interaktif oyun önizlemesi"></canvas>
           </div>
         </div>
       </div>
@@ -283,13 +300,6 @@
             </p>
           </article>
         </div>
-      </div>
-    </section>
-
-    <!-- COMPACT AD / STUDIO PROMO SLOT -->
-    <section class="promo-slot-wrap reveal" aria-label="Vitrin ve reklam alanı">
-      <div class="container">
-        <div data-ad-slot="bm-mid"></div>
       </div>
     </section>
 
@@ -415,15 +425,15 @@
 
   <div id="site-footer-mount"></div>
 
-  <script src="../js/site-config.js?v=20261229-1"></script>
-  <script src="../js/i18n.js?v=20261229-1"></script>
-  <script src="../js/account.js?v=20261229-1"></script>
-  <script src="../js/search.js?v=20261229-1"></script>
-  <script src="../js/nav.js?v=20261229-1"></script>
-  <script src="../js/accessibility.js?v=20261229-1"></script>
-  <script src="../js/scene3d.js?v=20261229-1"></script>
-  <script src="../js/block-master-demo.js?v=20261229-1"></script>
-  <script src="../js/ads-slot.js?v=20261229-1"></script>
-  <script src="../js/motion.js?v=20261229-1"></script>
+  <script src="../js/site-config.js?v=20261230-3"></script>
+  <script src="../js/i18n.js?v=20261230-3"></script>
+  <script src="../js/account.js?v=20261230-3"></script>
+  <script src="../js/search.js?v=20261230-3"></script>
+  <script src="../js/nav.js?v=20261230-3"></script>
+  <script src="../js/accessibility.js?v=20261230-3"></script>
+  <script src="../js/scene3d.js?v=20261230-3"></script>
+  <script src="../js/block-master-demo.js?v=20261230-3"></script>
+  <script src="../js/ads-slot.js?v=20261230-3"></script>
+  <script src="../js/motion.js?v=20261230-3"></script>
 </body>
 </html>

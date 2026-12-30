@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F2040" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Block Master" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="Block Master by Noventura Games (NG) — Tactile Block Puzzle, Blitz Chess-Clock & 1v1 Bluetooth Game" />
+  <title>Block Master — Noventura Games (NG)</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,6 47,14 32,22 17,14' fill='%23FBBF24'/%3E%3Cpolygon points='17,14 32,22 32,37 17,29' fill='%23B45309'/%3E%3Cpolygon points='47,14 32,22 32,37 47,29' fill='%23F59E0B'/%3E%3Cpolygon points='19,21 34,29 19,37 4,29' fill='%23FF714D'/%3E%3Cpolygon points='4,29 19,37 19,52 4,44' fill='%23C2410C'/%3E%3Cpolygon points='34,29 19,37 19,52 34,44' fill='%232563EB'/%3E%3Cpolygon points='45,21 60,29 45,37 30,29' fill='%237DD3FC'/%3E%3Cpolygon points='30,29 45,37 45,52 30,44' fill='%230284C7'/%3E%3Cpolygon points='60,29 45,37 45,52 60,44' fill='%2318C479'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Rubik:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-CjnFVpBt.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C_sFOaBo.css">
+</head>
+<body>
+<div id="app">
+  <div id="screen-decor-layer" aria-hidden="true"></div>
+  <canvas id="fx-canvas"></canvas>
+  <canvas id="drag-canvas"></canvas>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <button type="button" id="live-notif-banner" class="live-notif-banner" aria-live="polite"></button>
+
+  <!-- 2-STAGE INTRO -->
+  <div id="splash-screen">
+    <div id="splash-part-1" class="splash-part active">
+      <div></div>
+      <div class="splash-center">
+        <div class="studio-emblem-wrap">
+          <div class="studio-ring"></div>
+          <div id="studio-logo-slot"></div>
+        </div>
+        <div class="studio-name" id="studio-brand-slot">Noventura Games</div>
+        <div class="studio-sub" id="studio-sub-slot">GG &bull; GAME STUDIO</div>
+      </div>
+      <div class="splash-skip" data-i18n="tapSkip">Geçmek için dokun</div>
+    </div>
+
+    <div id="splash-part-2" class="splash-part">
+      <div class="splash-bg-blocks">
+        <div class="sb-cube" style="width:48px;height:48px;top:12%;left:9%"></div>
+        <div class="sb-cube" style="width:34px;height:34px;top:24%;right:12%;animation-delay:.7s"></div>
+        <div class="sb-cube" style="width:56px;height:56px;bottom:22%;left:14%;animation-delay:1.4s"></div>
+        <div class="sb-cube" style="width:38px;height:38px;bottom:30%;right:11%;animation-delay:2.0s"></div>
+      </div>
+      <div></div>
+      <div class="splash-center">
+        <div class="splash-logo-wrap">
+          <svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true">
+            <polygon points="60,10 92,26 60,42 28,26" fill="#FEF08A"/>
+            <polygon points="28,26 60,42 60,74 28,58" fill="#D97706"/>
+            <polygon points="92,26 60,42 60,74 92,58" fill="#F59E0B"/>
+            <polygon points="36,42 68,58 36,74 4,58" fill="#FF7A59"/>
+            <polygon points="4,58 36,74 36,106 4,90" fill="#C2410C"/>
+            <polygon points="68,58 36,74 36,106 68,90" fill="#EF4444"/>
+            <polygon points="84,42 116,58 84,74 52,58" fill="#7DD3FC"/>
+            <polygon points="52,58 84,74 84,106 52,90" fill="#1D4ED8"/>
+            <polygon points="116,58 84,74 84,106 116,90" fill="#10B981"/>
+          </svg>
+        </div>
+        <h1 class="splash-title">BLOCK MASTER</h1>
+        <div class="splash-sub">BLAST &bull; FALL &bull; BLITZ</div>
+        <div class="splash-loader-box">
+          <div class="splash-loader"><div class="splash-loader-fill" id="splash-bar-fill"></div></div>
+          <div class="splash-load-meta"><span id="splash-status">Oyun motoru başlatılıyor...</span><span id="splash-pct">0%</span></div>
+        </div>
+        <div class="splash-tip" id="splash-tip"></div>
+      </div>
+      <div class="splash-skip" data-i18n="tapSkip">Geçmek için dokun</div>
+    </div>
+  </div>
+
+  <!-- TOP BAR -->
+  <header id="top-bar">
+    <button type="button" class="profile-pill" id="top-profile-btn">
+      <div class="ava-frame" id="top-ava-frame"></div>
+      <div class="prof-meta">
+        <div class="prof-name-row">
+          <span class="prof-name" id="top-username">Oyuncu</span>
+          <span class="lvl-chip" id="top-lvl">Sv.1</span>
+        </div>
+        <div class="xp-mini-track"><div class="xp-mini-fill" id="top-xp-fill"></div></div>
+      </div>
+    </button>
+    <div class="curr-row">
+      <button type="button" class="curr-pill" id="pill-gold">
+        <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FBBF24" stroke="#B45309" stroke-width="2"/><path d="M12 7v10M9 10h6" stroke="#92400E" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="gold-disp">300</span>
+      </button>
+      <button type="button" class="curr-pill" id="pill-gem">
+        <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 21,9 12,22 3,9" fill="#0EA5E9" stroke="#0369A1" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span class="gem-disp">10</span>
+      </button>
+      <button type="button" class="icon-btn" id="btn-top-notif" aria-label="Bildirimler" style="width:32px;height:32px;position:relative">
+        <span class="count-badge top-notif-badge" id="badge-top-notif"></span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="btn-top-settings" aria-label="Settings" style="width:32px;height:32px">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 5-TAB SMOOTH SWIPEABLE HORIZONTAL CAROUSEL VIEWPORT: [Yükseltmeler] [Mağaza] [Lobi] [Ödüller] [Gardırop] -->
+  <main id="main-viewport">
+    <div id="pages-track">
+      <!-- TAB 1: UPGRADES (DEDICATED BLAST 6 + FALL 6 MODE UPGRADES) -->
+      <section id="tab-upgrades" class="tab-page">
+        <div class="sub-tabs upg-mode-tabs" id="upg-mode-tabs">
+          <button type="button" class="sub-tab active" data-um="blast">
+            <span>BLAST Modu (6)</span>
+            <span class="tab-theme-dot" id="dot-upg-blast"></span>
+          </button>
+          <button type="button" class="sub-tab" data-um="fall">
+            <span>FALL Modu (6)</span>
+            <span class="tab-theme-dot" id="dot-upg-fall"></span>
+          </button>
+        </div>
+        <div class="page-scroll" id="upgrades-content"></div>
+      </section>
+
+      <!-- TAB 2: SHOP (INCLUDES CRATES / COLLECTION CASES INSIDE SHOP) -->
+      <section id="tab-shop" class="tab-page">
+        <div class="sub-tabs" id="shop-sub-tabs">
+          <button type="button" class="sub-tab active" data-st="crates" data-i18n="navCrates">Kutular</button>
+          <button type="button" class="sub-tab" data-st="bundles" data-i18n="tabBundles">Paketler</button>
+          <button type="button" class="sub-tab" data-st="themes" data-i18n="tabThemes">Blok Temaları</button>
+          <button type="button" class="sub-tab" data-st="boosters" data-i18n="tabBoosters">Güçlendirici</button>
+          <button type="button" class="sub-tab" data-st="piggy" data-i18n="tabPiggy">Kumbara</button>
+          <button type="button" class="sub-tab" data-st="currency" data-i18n="tabCurrency">Elmas &amp; Takas</button>
+        </div>
+        <div class="page-scroll" id="shop-content"></div>
+      </section>
+
+      <!-- TAB 3 (CENTERED): LOBBY -->
+      <section id="tab-lobby" class="tab-page active" data-lobby-bg="bg_sky">
+        <div id="lobby-bg-scene" class="lobby-bg-scene" aria-hidden="true"></div>
+        <div class="lobby-ambient" aria-hidden="true">
+          <span class="amb-shape s1"></span>
+          <span class="amb-shape s2"></span>
+          <span class="amb-shape s3"></span>
+        </div>
+        <div class="lobby-logo">
+          <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,6 47,14 32,22 17,14" fill="#FBBF24"/><polygon points="17,14 32,22 32,37 17,29" fill="#B45309"/><polygon points="47,14 32,22 32,37 47,29" fill="#F59E0B"/><polygon points="19,21 34,29 19,37 4,29" fill="#FF714D"/><polygon points="4,29 19,37 19,52 4,44" fill="#C2410C"/><polygon points="34,29 19,37 19,52 34,44" fill="#2563EB"/><polygon points="45,21 60,29 45,37 30,29" fill="#7DD3FC"/><polygon points="30,29 45,37 45,52 30,44" fill="#0284C7"/><polygon points="60,29 45,37 45,52 60,44" fill="#18C479"/></svg>
+          <span class="lobby-logo-txt">BLOCK MASTER</span>
+        </div>
+
+        <button type="button" class="trophy-season-pill" id="lobby-trophy-pill" aria-label="Global Kupa Sıralaması">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M6 4h12v4.5a6 6 0 0 1-12 0V4z"/><path d="M12 14.5v5M8 20h8" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span class="tsp-season" id="lobby-season-tag">Sezon 1</span>
+          <strong class="tsp-val" id="lobby-trophy-val">0</strong>
+          <span class="tsp-league" id="lobby-league-tag">Bronz</span>
+          <span class="tsp-cta">Sıralama</span>
+        </button>
+
+        <div class="stage-center">
+          <div class="side-col left">
+            <button type="button" class="side-fab" id="lobby-fab-wheel">
+              <span class="dot" id="dot-wheel"></span>
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#2E86FF"/><path d="M12 2.5A9.5 9.5 0 0 1 21.5 12H12z" fill="#F59E0B"/><path d="M12 21.5A9.5 9.5 0 0 1 2.5 12H12z" fill="#18C479"/><circle cx="12" cy="12" r="3" fill="#FFF"/></svg>
+              <span data-i18n="luckyWheel">Çark</span>
+              <small id="lobby-wheel-lbl">Ücretsiz</small>
+            </button>
+            <button type="button" class="side-fab" id="lobby-fab-piggy">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13" rx="8" ry="6.2" fill="#F472B6"/><circle cx="17.5" cy="12" r="2.2" fill="#EC4899"/><rect x="9.5" y="8" width="5" height="1.6" rx=".8" fill="#9D174D"/><circle cx="15" cy="11" r="1" fill="#152033"/></svg>
+              <span data-i18n="piggyBank">Kumbara</span>
+              <small id="lobby-piggy-lbl">0/300</small>
+            </button>
+          </div>
+
+          <div class="pedestal-wrap" id="lobby-pedestal">
+            <div class="pedestal-glow" id="lobby-pedestal-glow"></div>
+            <div class="pedestal-ring" aria-hidden="true"></div>
+            <div class="pedestal-char" id="lobby-hero-svg"></div>
+            <div class="pedestal-base" id="lobby-pedestal-base"></div>
+          </div>
+
+          <div class="hero-title-bar">
+            <button type="button" class="title-pill" id="lobby-title-pill">Çaylak Usta</button>
+            <button type="button" class="edit-chip" id="lobby-customize-btn" data-i18n="customize">Özelleştir</button>
+            <button type="button" class="bg-chip" id="lobby-bg-btn" aria-label="Temalar ve Arka Planlar">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 5"/><circle cx="9" cy="9" r="1.5" fill="currentColor" stroke="none"/></svg>
+              <span>Temalar</span>
+            </button>
+          </div>
+
+          <div class="side-col right">
+            <button type="button" class="side-fab" id="lobby-fab-stats">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="13" width="4" height="7" rx="1.5" fill="#18C479"/><rect x="10" y="8" width="4" height="12" rx="1.5" fill="#2563EB"/><rect x="16" y="4" width="4" height="16" rx="1.5" fill="#FF5E45"/></svg>
+              <span data-i18n="stats">İstatistik</span>
+              <small id="lobby-best-lbl">0</small>
+            </button>
+            <button type="button" class="side-fab" id="lobby-fab-ach">
+              <span class="dot" id="dot-ach"></span>
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v5a6 6 0 0 1-12 0V4z" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/><path d="M12 15v5M8 20h8" stroke="#B45309" stroke-width="2" stroke-linecap="round"/></svg>
+              <span data-i18n="achievements">Başarım</span>
+              <small id="lobby-ach-lbl">0/12</small>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="quest-strip" id="lobby-quest-strip">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#2563EB" stroke-width="2.2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#FF5E45" stroke-width="2.2"/><circle cx="12" cy="12" r="2" fill="#F59E0B"/></svg>
+          <div class="qs-body">
+            <div class="qs-txt" id="lobby-quest-txt">Görev #1/110</div>
+            <div class="prog-track"><div class="prog-fill" id="lobby-quest-bar"></div></div>
+          </div>
+          <span class="tier-badge t-2" id="lobby-quest-rew">+65 A</span>
+        </button>
+
+        <div class="lobby-cta-row">
+          <button type="button" class="hero-play-btn" id="lobby-play-btn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFF" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+            <span data-i18n="play">OYNA</span>
+          </button>
+          <button type="button" class="hero-duel-btn" id="lobby-duel-btn" aria-label="1v1">
+            <span>1v1</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 4: REWARDS & 110 MISSIONS -->
+      <section id="tab-rewards" class="tab-page">
+        <div class="sub-tabs" id="rew-sub-tabs">
+          <button type="button" class="sub-tab active" data-rt="quests">
+            <span data-i18n="quests">Görevler (110)</span>
+            <span class="count-badge tab-count-badge" id="badge-rt-quests"></span>
+          </button>
+          <button type="button" class="sub-tab" data-rt="login">
+            <span data-i18n="dailyLogin">Günlük Seri</span>
+            <span class="count-badge tab-count-badge" id="badge-rt-login"></span>
+          </button>
+          <button type="button" class="sub-tab" data-rt="levels">
+            <span data-i18n="levelPath">Seviye Yolu</span>
+            <span class="count-badge tab-count-badge" id="badge-rt-levels"></span>
+          </button>
+          <button type="button" class="sub-tab" data-rt="ach">
+            <span data-i18n="achievements">Başarımlar</span>
+            <span class="count-badge tab-count-badge" id="badge-rt-ach"></span>
+          </button>
+        </div>
+        <div class="page-scroll" id="rewards-content"></div>
+      </section>
+
+      <!-- TAB 5: WARDROBE -->
+      <section id="tab-character" class="tab-page">
+        <div class="wardrobe-stage">
+          <div id="wardrobe-hero-svg" style="width:112px;height:112px"></div>
+          <div style="flex:1">
+            <strong style="font-family:var(--font-display);font-size:.98rem">Blok Kahramanı</strong>
+            <div class="soft" style="margin:2px 0 8px" id="wd-owned-count">6/66 Kozmetik</div>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn btn-amber" id="wd-open-crates" style="padding:6px 10px;font-size:.72rem" data-i18n="openCrates">Sandık Aç</button>
+              <button type="button" class="btn btn-teal" id="wd-open-wheel" style="padding:6px 10px;font-size:.72rem" data-i18n="fortuneSeal">Talih Mührü</button>
+            </div>
+          </div>
+        </div>
+        <div class="sub-tabs" id="cos-cat-tabs">
+          <button type="button" class="sub-tab active" data-cat="body"><span data-i18n="catBody">Gövde</span><span class="tab-theme-dot" data-cat-dot="body"></span></button>
+          <button type="button" class="sub-tab" data-cat="head"><span data-i18n="catHead">Başlık</span><span class="tab-theme-dot" data-cat-dot="head"></span></button>
+          <button type="button" class="sub-tab" data-cat="face"><span data-i18n="catFace">Yüz</span><span class="tab-theme-dot" data-cat-dot="face"></span></button>
+          <button type="button" class="sub-tab" data-cat="back"><span data-i18n="catBack">Aksesuar</span><span class="tab-theme-dot" data-cat-dot="back"></span></button>
+          <button type="button" class="sub-tab" data-cat="base"><span data-i18n="catBase">Podyum</span><span class="tab-theme-dot" data-cat-dot="base"></span></button>
+          <button type="button" class="sub-tab" data-cat="decor"><span data-i18n="catDecor">Ekran Süsü</span><span class="tab-theme-dot" data-cat-dot="decor"></span></button>
+        </div>
+        <div class="page-scroll"><div class="cos-grid" id="cos-grid"></div></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- CENTERED LOBBY BOTTOM NAV: [Yükseltmeler] [Mağaza] [ LOBİ ] [Ödüller] [Gardırop] -->
+  <nav id="bottom-nav" aria-label="Main Navigation">
+    <div id="nav-indicator" aria-hidden="true"></div>
+    <button type="button" class="nav-btn" data-tab="upgrades">
+      <span class="theme-dot nav-theme-dot" id="dot-nav-upg"></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/><path d="M6 21h12"/></svg>
+      <span data-i18n="navUpgrades">Yükseltmeler</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="shop">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 9l1.5-5h13L20 9"/><rect x="4" y="9" width="16" height="11" rx="2"/></svg>
+      <span data-i18n="navShop">Mağaza</span>
+    </button>
+    <button type="button" class="nav-btn nav-center active" data-tab="lobby">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span data-i18n="navLobby">Lobi</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="rewards">
+      <span class="count-badge nav-count-badge" id="badge-nav-rew"></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M12 15v5M8 20h8"/></svg>
+      <span data-i18n="navRewards">Ödüller</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="character">
+      <span class="theme-dot nav-theme-dot" id="dot-nav-char"></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+      <span data-i18n="navChar">Gardırop</span>
+    </button>
+  </nav>
+
+  <!-- GAMEPLAY SCREEN (BOARD & CONTROLS ALWAYS LTR EVEN IN RTL LANGUAGES) -->
+  <div id="game-screen" dir="ltr">
+    <!-- MINIMALIST 1v1 OPPONENT-ONLY BAR (VISIBLE ONLY DURING BLUETOOTH 1v1) -->
+    <div id="duel-opponent-bar" aria-live="polite">
+      <div class="duel-opp-top">
+        <div class="duel-opp-id">
+          <span class="duel-live-dot" id="duel-live-dot"></span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/></svg>
+          <span id="duel-opp-name">Rakip</span>
+          <span id="duel-opp-event" class="duel-opp-event"></span>
+        </div>
+        <div class="duel-opp-score-wrap">
+          <span id="duel-opp-score">0</span>
+          <span id="duel-opp-delta" class="duel-opp-delta"></span>
+        </div>
+        <div class="duel-opp-right">
+          <span id="duel-opp-fall-meta" class="duel-mini-chip" style="display:none">Satır 0</span>
+          <div id="duel-opp-fall-pill" class="duel-status-pill safe" style="display:none">Güvenli</div>
+          <span id="duel-opp-blast-stage" class="duel-mini-chip" style="display:none">B.1</span>
+          <div id="duel-opp-blast-pill" class="duel-pieces-pill" style="display:none">
+            <span class="duel-pieces-lbl">Taş <strong id="duel-opp-pieces-num">3</strong></span>
+            <span class="duel-pips" aria-hidden="true">
+              <span class="dp on" id="duel-pip-0"></span>
+              <span class="dp on" id="duel-pip-1"></span>
+              <span class="dp on" id="duel-pip-2"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="duel-opp-track" aria-hidden="true">
+        <div class="duel-opp-meter" id="duel-opp-meter"></div>
+      </div>
+    </div>
+
+    <div class="game-hud">
+      <div style="display:flex;align-items:center;gap:6px">
+        <button type="button" class="icon-btn" id="btn-game-home" aria-label="Home">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        </button>
+        <div class="hud-avatar" id="hud-mini-hero"></div>
+      </div>
+      <div class="hud-center">
+        <div class="hud-best">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M6 4h12v4a6 6 0 0 1-12 0V4z"/></svg>
+          <span id="hud-best">0</span>
+        </div>
+        <div class="hud-score" id="hud-score">0</div>
+        <div class="near-best-pill" id="near-best-pill">Rekora çok az kaldı!</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <button type="button" class="icon-btn" id="hud-ctrl-btn" style="display:none" aria-label="FALL Controls">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-game-pause" aria-label="Pause">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- CHESS-STYLE BLITZ CLOCK BAR (VISIBLE ONLY IN BLITZ MODE) -->
+    <div id="blitz-clock-bar" class="blitz-clock-bar" aria-live="polite">
+      <div class="blitz-clock-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 15 14.5"/><line x1="9" y1="2" x2="15" y2="2"/><line x1="12" y1="2" x2="12" y2="5"/></svg>
+        <span class="blitz-preset-chip" id="blitz-preset-chip">BLITZ 2+3</span>
+      </div>
+      <div class="blitz-bar-track"><div class="blitz-bar-fill" id="blitz-bar-fill"></div></div>
+      <div class="blitz-clock-right">
+        <span class="blitz-gain-chip" id="blitz-gain-chip">+3sn</span>
+        <strong class="blitz-time-readout" id="blitz-time-readout">02:00</strong>
+      </div>
+    </div>
+
+    <div class="status-strip">
+      <span style="font-size:.67rem;font-weight:800;white-space:nowrap" id="hud-tier-lbl">BLAST Sv.1</span>
+      <div style="flex:1;display:flex;align-items:center;gap:5px">
+        <span style="font-size:.58rem;font-weight:900;color:#F59E0B">FEVER</span>
+        <div class="prog-track" style="margin:0"><div class="prog-fill" id="fever-fill" style="background:linear-gradient(90deg,#F59E0B,#EF4444)"></div></div>
+      </div>
+      <span class="fever-pill" id="fever-pill">2x FEVER</span>
+      <span class="lvl-chip" id="hud-mult" style="background:#16A34A">1.0x</span>
+    </div>
+
+    <div id="tool-banner">
+      <span data-i18n="bombHint">Patlatmak için bir kareye dokun!</span>
+      <button type="button" class="btn btn-neutral" id="btn-tool-cancel" style="padding:3px 9px;font-size:.7rem" data-i18n="cancel">İptal</button>
+    </div>
+
+    <div id="fall-strip">
+      <button type="button" class="mini-box" id="fall-hold-box" style="cursor:pointer">
+        <div class="mini-lbl" data-i18n="hold">BEKLET</div>
+        <canvas id="hold-canvas" width="44" height="24"></canvas>
+      </button>
+      <div class="mini-box">
+        <div class="mini-lbl" data-i18n="lines">SATIR</div>
+        <strong id="fall-lines-disp" style="font-size:.92rem">0</strong>
+      </div>
+      <div class="mini-box">
+        <div class="mini-lbl" data-i18n="next">SONRAKİ</div>
+        <div style="display:flex;gap:3px">
+          <canvas id="next1-canvas" width="34" height="24"></canvas>
+          <canvas id="next2-canvas" width="34" height="24"></canvas>
+          <canvas id="next3-canvas" width="34" height="24"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-wrap">
+      <div id="board-frame">
+        <canvas id="game-canvas"></canvas>
+        <div id="combo-banner">
+          <div class="cb-main" id="cb-main">HARİKA!</div>
+          <div class="cb-sub" id="cb-sub">KOMBO x2</div>
+        </div>
+      </div>
+      <!-- FTUE Ghost Hand Visual Micro-Guide (Zero Text Wall) -->
+      <div id="ftue-overlay" aria-hidden="true">
+        <div class="ftue-pill" id="ftue-label">Bloğu sürükleyip bırak!</div>
+        <div class="ftue-hand-anim" id="ftue-hand"></div>
+      </div>
+    </div>
+
+    <div id="blast-tray">
+      <div class="tray-slot" data-slot="0"></div>
+      <div class="tray-slot" data-slot="1"></div>
+      <div class="tray-slot" data-slot="2"></div>
+    </div>
+
+    <div id="fall-ctrl-dock"></div>
+
+    <div id="pu-bar-blast" class="pu-bar cols-3" style="display:none">
+      <button type="button" class="pu-btn" id="pu-ref-btn"><span class="pu-name" data-i18n="puRefresh">Yenile</span><span class="pu-cost" id="pu-ref-cost">260 A</span></button>
+      <button type="button" class="pu-btn" id="pu-bomb-btn"><span class="pu-name" data-i18n="puBomb">Bomba 3x3</span><span class="pu-cost" id="pu-bomb-cost">380 A</span></button>
+      <button type="button" class="pu-btn dim" id="pu-undo-btn"><span class="pu-name" data-i18n="puUndo">Geri Al</span><span class="pu-cost" id="pu-undo-cost">260 A</span></button>
+    </div>
+
+    <div id="pu-bar-fall" class="pu-bar cols-2" style="display:none">
+      <button type="button" class="pu-btn" id="pu-laser-btn"><span class="pu-name" data-i18n="puZap">Satır Lazeri</span><span class="pu-cost" id="pu-laser-cost">420 A</span></button>
+      <button type="button" class="pu-btn" id="pu-slow-btn"><span class="pu-name" data-i18n="puSlow">Yavaşlat</span><span class="pu-cost" id="pu-slow-cost">320 A</span></button>
+    </div>
+  </div>
+
+  <!-- SEPARATED FALL DRAG-AND-DROP CONTROL EDITOR -->
+  <div id="ctrl-editor">
+    <div class="ce-top-preview">
+      <strong style="font-size:.92rem">FALL 10x18 TAHTA ALANI</strong>
+      <small style="margin-top:4px;font-weight:700">Tuşlar yalnızca aşağıdaki kontrol panelinde konumlanır ve bloklarla çakışmaz.</small>
+    </div>
+    <div class="ce-dock-stage" id="ce-stage"><div id="ce-buttons-layer"></div></div>
+    <div class="ce-toolbar">
+      <div class="ce-row">
+        <span data-i18n="dragHint">Tuşları alt panelde sürükleyip düzenle!</span>
+        <button type="button" class="btn btn-neutral" id="ce-reset-btn" style="padding:4px 9px;font-size:.7rem" data-i18n="reset">Sıfırla</button>
+      </div>
+      <div class="ce-row">
+        <span data-i18n="rotMode">Döndürme:</span>
+        <div style="display:flex;gap:5px">
+          <button type="button" class="sub-tab" id="ce-rot-single" data-i18n="rotSingle">Tek</button>
+          <button type="button" class="sub-tab" id="ce-rot-dual" data-i18n="rotDual">Çift</button>
+        </div>
+      </div>
+      <div class="ce-row">
+        <span data-i18n="selScale">Seçili Boyut:</span>
+        <input type="range" id="ce-sel-scale" min="70" max="135" value="100" style="width:120px;accent-color:#2563EB" />
+        <span id="ce-sel-scale-lbl">100%</span>
+      </div>
+      <div class="ce-row">
+        <span data-i18n="btnOpacity">Opaklık:</span>
+        <input type="range" id="ce-opacity" min="40" max="100" value="95" style="width:120px;accent-color:#2563EB" />
+        <span id="ce-op-lbl">95%</span>
+      </div>
+      <div class="ce-row">
+        <span>DAS (ms):</span>
+        <input type="range" id="ce-das" min="80" max="240" value="135" style="width:120px;accent-color:#2563EB" />
+        <span id="ce-das-lbl">135ms</span>
+      </div>
+      <div class="ce-row" style="flex-wrap:wrap;gap:8px">
+        <label><input type="checkbox" id="ce-snap" /> Izgara</label>
+        <label><input type="checkbox" id="ce-hold" /> Beklet</label>
+        <label><input type="checkbox" id="ce-soft" /> Yavaş</label>
+        <label><input type="checkbox" id="ce-hard" /> Hızlı</label>
+        <label><input type="checkbox" id="ce-gest" /> Kaydır</label>
+      </div>
+      <button type="button" class="btn btn-emerald" id="ce-save-btn" style="width:100%" data-i18n="saveDone">Kaydet ve Kapat</button>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <div id="mode-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-hdr">
+        <div class="modal-title" data-i18n="chooseMode">Mod ve Zorluk Seç</div>
+        <button type="button" class="icon-btn" data-close-modal="mode-modal" style="width:30px;height:30px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      </div>
+      <div class="mode-pick-3">
+        <button type="button" id="pick-blast" class="cos-card">
+          <svg width="36" height="36" viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="10" width="12" height="12" rx="3" fill="#FF5E45"/><rect x="21" y="10" width="12" height="12" rx="3" fill="#F59E0B"/><rect x="6" y="25" width="12" height="12" rx="3" fill="#F59E0B"/><rect x="21" y="25" width="12" height="12" rx="3" fill="#FF5E45"/><rect x="36" y="25" width="12" height="12" rx="3" fill="#FF5E45"/></svg>
+          <strong>BLAST</strong>
+          <span class="lvl-chip" id="m-lvl-blast" style="background:#E64728">Sv.1</span>
+          <div class="xp-mini-track" style="width:90%"><div class="xp-mini-fill" id="m-xp-blast" style="background:#FF5E45"></div></div>
+          <small class="soft">En İyi: <strong id="m-best-blast">0</strong></small>
+        </button>
+        <button type="button" id="pick-fall" class="cos-card">
+          <svg width="36" height="36" viewBox="0 0 56 56" aria-hidden="true"><rect x="22" y="12" width="12" height="12" rx="3" fill="#2563EB"/><rect x="9" y="26" width="12" height="12" rx="3" fill="#F59E0B"/><rect x="22" y="26" width="12" height="12" rx="3" fill="#2563EB"/><rect x="35" y="26" width="12" height="12" rx="3" fill="#18C479"/></svg>
+          <strong>FALL</strong>
+          <span class="lvl-chip" id="m-lvl-fall">Sv.1</span>
+          <div class="xp-mini-track" style="width:90%"><div class="xp-mini-fill" id="m-xp-fall"></div></div>
+          <small class="soft">En İyi: <strong id="m-best-fall">0</strong></small>
+        </button>
+        <button type="button" id="pick-blitz" class="cos-card">
+          <svg width="36" height="36" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="30" r="17" fill="#0F172A" stroke="#F59E0B" stroke-width="3.5"/><line x1="22" y1="8" x2="34" y2="8" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/><line x1="28" y1="8" x2="28" y2="13" stroke="#F59E0B" stroke-width="3.2"/><polygon points="29,18 21,31 28,31 26,42 36,28 29,28" fill="#FDE047"/></svg>
+          <strong>BLITZ</strong>
+          <span class="lvl-chip" style="background:#D97706">SÜRELİ</span>
+          <small class="soft" style="margin-top:2px">Satranç Saati</small>
+          <small class="soft">En İyi: <strong id="m-best-blitz">0</strong></small>
+        </button>
+      </div>
+
+      <div id="blitz-config-section" class="blitz-config-box" style="display:none">
+        <div class="blitz-config-hdr">
+          <span>BLITZ — Satranç Saati Modu</span>
+          <span id="blitz-mult-badge" style="color:#16A34A">1.2x Bonus</span>
+        </div>
+        <div class="g2" style="margin-bottom:6px">
+          <button type="button" class="sub-tab active" id="pick-blitz-blast">BLAST Blitz (8x8)</button>
+          <button type="button" class="sub-tab" id="pick-blitz-fall">FALL Blitz (10x18)</button>
+        </div>
+        <div class="g3">
+          <button type="button" class="sub-tab" id="pick-bt-1+2"><strong>1+2</strong><br><small>1dk +2sn</small></button>
+          <button type="button" class="sub-tab active" id="pick-bt-2+3"><strong>2+3</strong><br><small>2dk +3sn</small></button>
+          <button type="button" class="sub-tab" id="pick-bt-3+5"><strong>3+5</strong><br><small>3dk +5sn</small></button>
+        </div>
+      </div>
+      <div id="blast-variant-section" style="margin-bottom:10px">
+        <div style="font-size:.74rem;font-weight:800;margin-bottom:5px">BLAST Oyun Tipi</div>
+        <div class="g2">
+          <button type="button" class="sub-tab bv-toggle-btn" id="pick-bv-static">
+            <span>Statik (Sabit)</span>
+            <small>Renkliler sabit, boşlara engel</small>
+          </button>
+          <button type="button" class="sub-tab bv-toggle-btn active" id="pick-bv-dynamic">
+            <span>Değişken</span>
+            <small>Bölümde tahta yenilenir</small>
+          </button>
+        </div>
+      </div>
+      <div style="font-size:.76rem;font-weight:800;margin-bottom:6px" data-i18n="startDiff">Başlangıç Zorluğu</div>
+      <div class="g3" id="mode-diff-grid" style="margin-bottom:8px">
+        <button type="button" class="sub-tab active" id="pick-d-easy"><span data-i18n="diffEasy">Kolay</span><br><small>1.0x</small></button>
+        <button type="button" class="sub-tab" id="pick-d-medium"><span data-i18n="diffMedium">Orta</span><br><small>1.25x</small></button>
+        <button type="button" class="sub-tab" id="pick-d-hard"><span data-i18n="diffHard">Zor</span><br><small>1.5x</small></button>
+        <button type="button" class="sub-tab" id="pick-d-custom" style="display:none"><span>Özel</span><br><small id="pick-d-custom-mult">1.22x</small></button>
+      </div>
+      <div id="custom-obs-box" class="custom-obs-box" style="display:none">
+        <div class="custom-obs-hdr">
+          <span>Patlatılamaz Kutu Miktarı</span>
+          <span class="lvl-chip" id="custom-obs-val" style="background:#0EA5E9">4 Engel • 1.22x</span>
+        </div>
+        <div class="custom-obs-row">
+          <button type="button" class="obs-step-btn" id="custom-obs-minus" aria-label="Azalt">-</button>
+          <input type="range" class="custom-obs-range" id="custom-obs-range" min="0" max="14" value="4" />
+          <button type="button" class="obs-step-btn" id="custom-obs-plus" aria-label="Artır">+</button>
+        </div>
+      </div>
+      <div id="mode-hint-strip" class="mode-hint-strip">Başlangıç: 1 Engel • Bölüm ilerledikçe engeller ve bloklar yer değiştirir.</div>
+      <button type="button" class="btn btn-coral" id="btn-start-game" style="width:100%;padding:13px;font-size:1rem" data-i18n="startGame">OYUNU BAŞLAT</button>
+      <button type="button" class="btn btn-cobalt" id="btn-open-bt-duel" style="width:100%;margin-top:8px;padding:10px;font-size:.9rem;letter-spacing:.04em">
+        <span>1v1</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- LUCKY WHEEL MODAL -->
+  <div id="wheel-modal" class="modal-overlay">
+    <div class="modal-card" style="text-align:center">
+      <div class="modal-hdr">
+        <div class="modal-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.8,9.2 22,12 14.8,14.8 12,22 9.2,14.8 2,12 9.2,9.2" fill="#F59E0B"/></svg>
+          <span data-i18n="fortuneSeal">Talih Mührü Çarkı</span>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="wheel-modal" style="width:30px;height:30px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      </div>
+      <div style="background:var(--surface-alt);border-radius:12px;padding:7px 10px;margin-bottom:8px;text-align:left">
+        <div class="row" style="font-size:.69rem;font-weight:800"><span style="color:#0F766E">Talih Mührü Garanti Barı</span><span id="wheel-pity-txt">0 / 10</span></div>
+        <div class="prog-track"><div class="prog-fill" id="wheel-pity-bar" style="background:linear-gradient(90deg,#0EA5E9,#F59E0B)"></div></div>
+      </div>
+      <div class="wheel-stage-wrap" style="position:relative;display:inline-flex;align-items:center;justify-content:center;margin:4px 0">
+        <svg id="wheel-pointer" width="30" height="30" viewBox="0 0 26 26" aria-hidden="true"><polygon points="13,24 3,4 23,4" fill="#E11D48" stroke="#FFF" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="6" r="3" fill="#FDE047"/></svg>
+        <canvas id="wheel-canvas" width="340" height="340" class="wheel-interactive-canvas"></canvas>
+      </div>
+      <div class="wheel-drag-hint">Çarkı istediğin yöne elle çevir veya üzerine dokun!</div>
+      <div id="wheel-res" style="font-family:var(--font-display);font-size:.94rem;font-weight:900;min-height:22px;margin:4px 0 6px;color:var(--accent,#2563EB)"></div>
+      <div class="g2" style="margin-bottom:7px">
+        <button type="button" class="btn btn-emerald" id="wheel-free-btn">Ücretsiz Çevir</button>
+        <button type="button" class="btn btn-amber" id="wheel-gold-btn">550 Altın</button>
+      </div>
+      <div class="g2">
+        <button type="button" class="btn btn-cobalt" id="wheel-ad-btn" style="font-size:.74rem">Video İzle &amp; Çevir</button>
+        <button type="button" class="btn btn-teal" id="wheel-gem-btn" style="font-size:.74rem">35 Elmas (2x)</button>
+      </div>
+      <div class="soft" style="font-size:.61rem;margin-top:8px">Altın %53 &bull; Güçlendirici %28 &bull; Elmas %13 &bull; Sandık %4.5 &bull; Talih Mührü %1.5</div>
+    </div>
+  </div>
+
+  <!-- CHEST DROP RATES INFO (i) MODAL -->
+  <div id="rates-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-hdr">
+        <div class="modal-title" id="rates-modal-title">Sandık Oranları</div>
+        <button type="button" class="icon-btn" data-close-modal="rates-modal" style="width:30px;height:30px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      </div>
+      <div id="rates-modal-body"></div>
+      <button type="button" class="btn btn-cobalt" data-close-modal="rates-modal" style="width:100%;margin-top:12px" data-i18n="close">Kapat</button>
+    </div>
+  </div>
+
+  <!-- CHEST INTERACTIVE OPENING MODAL -->
+  <div id="crate-open-modal" class="modal-overlay">
+    <div class="modal-card" style="text-align:center;position:relative;overflow:hidden">
+      <div class="modal-title" style="justify-content:center;margin-bottom:8px" id="co-title">Sandık Açılıyor</div>
+      <div style="position:relative;height:156px;display:flex;align-items:center;justify-content:center">
+        <div class="co-rays" id="co-rays" style="display:none"></div>
+        <div id="co-visual" style="position:relative;z-index:2;display:flex;align-items:center;justify-content:center"></div>
+      </div>
+      <div id="co-info" style="margin:8px 0 14px"></div>
+      <div id="co-actions" class="col"></div>
+    </div>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div id="profile-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-hdr">
+        <div class="modal-title" data-i18n="profile">Profil</div>
+        <button type="button" class="icon-btn" data-close-modal="profile-modal" style="width:30px;height:30px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      </div>
+      <div class="sub-tabs" style="padding:0 0 8px">
+        <button type="button" class="sub-tab active" id="pt-info">Avatar</button>
+        <button type="button" class="sub-tab" id="pt-stats">İstatistik</button>
+        <button type="button" class="sub-tab" id="pt-ach">Başarımlar</button>
+      </div>
+      <div id="prof-body"></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL (THEMES MANAGED EXCLUSIVELY FROM MAIN MENU) -->
+  <div id="settings-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-hdr">
+        <div class="modal-title" data-i18n="settings">Ayarlar</div>
+        <button type="button" class="icon-btn" data-close-modal="settings-modal" style="width:30px;height:30px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      </div>
+      <div class="set-row"><strong data-i18n="language">Dil</strong><select id="s-lang" class="lang-select"></select></div>
+      <div class="set-row"><strong data-i18n="fallControls">FALL Kontrolleri</strong><button type="button" class="btn btn-cobalt" id="s-fall-ctrl-btn" style="padding:6px 11px;font-size:.74rem" data-i18n="customize">Özelleştir</button></div>
+      <div class="set-row"><strong data-i18n="sfx">Ses Efektleri</strong><label class="switch"><input type="checkbox" id="s-sfx"/><span class="sw-track"></span></label></div>
+      <div class="set-row"><strong data-i18n="bgm">Müzik</strong><label class="switch"><input type="checkbox" id="s-bgm"/><span class="sw-track"></span></label></div>
+      <div class="set-row"><strong data-i18n="volume">Ses Seviyesi</strong><input type="range" id="s-vol" min="0" max="100" value="80" style="width:110px;accent-color:var(--accent-cta,#FF5E45)"/></div>
+      <div class="set-row"><strong data-i18n="vibration">Haptik Titreşim</strong><label class="switch"><input type="checkbox" id="s-vib"/><span class="sw-track"></span></label></div>
+      <div class="col" style="margin-top:10px">
+        <button type="button" class="btn btn-neutral" id="s-restore-btn" style="width:100%" data-i18n="restorePurchases">Satın Alımları Geri Yükle</button>
+        <a href="./privacy-policy.html" target="_blank" rel="noopener noreferrer" class="btn btn-neutral" style="width:100%;text-decoration:none" data-i18n="privacyPolicy">Gizlilik Politikası</a>
+        <button type="button" class="btn btn-crimson" id="s-reset-open-btn" style="width:100%" data-i18n="resetData">Verileri Sıfırla</button>
+      </div>
+      <div class="studio-footer-badge">
+        <span class="gg-mini-chip">GG</span>
+        <span>Noventura Games &bull; Block Master v1.2.0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORLD THEMES & ANIMATED BACKGROUNDS MODAL (MAIN MENU ONLY) -->
+  <div id="theme-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-hdr">
+        <div class="modal-title"><span>Temalar &amp; Arka Planlar</span></div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="lvl-chip" id="q-lobby-bg-count" style="background:var(--accent,#2563EB)">1/10</span>
+          <button type="button" class="icon-btn" data-close-modal="theme-modal" style="width:30px;height:30px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+        </div>
+      </div>
+      <div class="row" style="margin-bottom:5px">
+        <strong style="font-size:.76rem">Aktif Tema: <span id="q-lobby-bg-name" style="color:var(--accent)">Bulut Kalesi</span></strong>
+      </div>
+      <p class="soft" style="margin-bottom:9px">Seçtiğin arka plan teması ve uyumlu renk paleti tüm oyuna uygulanır. Kilitli temaları altın, elmas veya sandıklarla aç!</p>
+      <div class="lobby-bg-grid" id="quick-lobby-bg-grid" style="margin-bottom:12px"></div>
+      <button type="button" class="btn btn-cobalt" id="btn-go-decor-wardrobe" style="width:100%">Ekran Süslemelerini Aç (Gardırop)</button>
+    </div>
+  </div>
+
+  <!-- PAUSE / REVIVE / GAME OVER / AD SIM / DEMO IAP / RESET MODALS -->
+  <div id="pause-modal" class="modal-overlay">
+    <div class="modal-card" style="text-align:center">
+      <div class="modal-title" style="justify-content:center;margin-bottom:12px" data-i18n="paused">Duraklatıldı</div>
+      <div class="col">
+        <button type="button" class="btn btn-emerald" id="btn-resume" data-i18n="resume">Devam Et</button>
+        <button type="button" class="btn btn-cobalt" id="pause-ctrl-btn" style="display:none" data-i18n="fallControls">FALL Kontrolleri</button>
+        <button type="button" class="btn btn-neutral" id="btn-pause-settings" data-i18n="settings">Ayarlar</button>
+        <button type="button" class="btn btn-neutral" id="btn-pause-home" data-i18n="home">Ana Menü</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="revive-modal" class="modal-overlay">
+    <div class="modal-card" style="text-align:center">
+      <div class="modal-title" style="justify-content:center"><span data-i18n="continueQ">DEVAM ET!</span> (<span id="rev-timer">6</span>)</div>
+      <p class="soft" style="margin:8px 0 12px" data-i18n="reviveDesc">Alan temizlenir ve serini sürdürürsün!</p>
+      <div class="col">
+        <button type="button" class="btn btn-emerald" id="btn-revive-ad" data-i18n="watchAd">Video İzle &amp; Canlan</button>
+        <button type="button" class="btn btn-cobalt" id="btn-revive-gem">30 Elmas</button>
+        <button type="button" class="btn btn-neutral" id="btn-revive-no" data-i18n="noThanks">Hayır, Bitir</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameover-modal" class="modal-overlay">
+    <div class="modal-card" style="text-align:center">
+      <div class="modal-title" style="justify-content:center;margin-bottom:8px" data-i18n="gameOver">OYUN BİTTİ</div>
+      <div id="go-first-rec" style="display:none;background:#F59E0B;color:#fff;font-size:.76rem;font-weight:900;padding:4px 12px;border-radius:999px;margin-bottom:8px" data-i18n="firstRecord">İlk Rekorun Kaydedildi!</div>
+      <div id="go-delta" class="go-delta" style="display:none"></div>
+      <div class="g2" style="margin-bottom:10px">
+        <div class="stat-box"><div class="soft" style="font-weight:800" data-i18n="score">SKOR</div><div class="stat-v" id="go-score">0</div></div>
+        <div class="stat-box"><div class="soft" style="font-weight:800" data-i18n="best">EN İYİ</div><div class="stat-v" style="color:#F59E0B" id="go-best">0</div></div>
+      </div>
+      <div id="go-rewards" style="font-size:.78rem;font-weight:800;color:#2563EB;margin-bottom:12px">+0 Altın &bull; +0 Patlatma XP</div>
+      <div class="col">
+        <button type="button" class="btn btn-amber" id="go-double-btn" style="display:none">2x Altın</button>
+        <button type="button" class="btn btn-emerald" id="btn-go-again" data-i18n="playAgain">Tekrar Oyna</button>
+        <button type="button" class="btn btn-neutral" id="btn-go-home" data-i18n="home">Ana Menü</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ad-sim-modal" class="modal-overlay">
+    <div class="modal-card" style="text-align:center">
+      <div class="modal-title" style="justify-content:center;margin-bottom:8px" id="ad-sim-title">AdMob Test Reklamı</div>
+      <p class="soft" style="margin-bottom:12px">Tarayıcı test ortamında gerçekçi reklam simülasyonu çalışıyor.</p>
+      <div class="prog-track" style="height:10px;margin-bottom:14px"><div class="prog-fill" id="ad-sim-bar" style="background:linear-gradient(90deg,#2563EB,#18C479);transition:none"></div></div>
+      <button type="button" class="btn btn-neutral" id="ad-sim-cancel" style="width:100%" data-i18n="cancel">İptal Et</button>
+    </div>
+  </div>
+
+  <div id="demo-buy-modal" class="modal-overlay">
+    <div class="modal-card" style="text-align:center">
+      <div class="modal-title" style="justify-content:center;margin-bottom:6px" id="db-title">Demo Satın Alma</div>
+      <p class="soft" id="db-desc" style="margin-bottom:12px">Tarayıcı Demo IAP Onayı: Gerçek ücret tahsil edilmez.</p>
+      <div class="col">
+        <button type="button" class="btn btn-emerald" id="db-confirm-btn" data-i18n="confirm">Onayla</button>
+        <button type="button" class="btn btn-neutral" id="db-cancel-btn" data-i18n="cancel">İptal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-GAME NOTIFICATIONS MODAL -->
+  <div id="notif-modal" class="modal-overlay">
+    <div class="modal-card notif-modal-card">
+      <div class="modal-hdr">
+        <div class="modal-title">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--accent,#2563EB)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Bildirimler</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <button type="button" class="btn btn-neutral" id="btn-notif-read-all" style="padding:4px 9px;font-size:.66rem">Tümünü Oku</button>
+          <button type="button" class="icon-btn" data-close-modal="notif-modal" style="width:30px;height:30px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+        </div>
+      </div>
+      <div id="notif-list" class="notif-list"></div>
+    </div>
+  </div>
+
+  <!-- 1v1 TRANSPORT SELECTOR MODAL (WI-FI COMING SOON + BLUETOOTH ACTIVE) -->
+  <div id="duel-transport-modal" class="modal-overlay">
+    <div class="modal-card duel-transport-card">
+      <div class="modal-hdr">
+        <div class="modal-title"><span>1v1</span></div>
+        <button type="button" class="icon-btn" data-close-modal="duel-transport-modal" style="width:30px;height:30px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      </div>
+      <div class="duel-transport-grid">
+        <button type="button" class="duel-transport-tile is-disabled" id="btn-duel-pick-wifi" disabled aria-disabled="true" tabindex="-1">
+          <div class="dt-icon-wrap wifi">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 8.82a15 15 0 0 1 20 0"/>
+              <path d="M5 12.86a10 10 0 0 1 14 0"/>
+              <path d="M8.5 16.43a5 5 0 0 1 7 0"/>
+              <circle cx="12" cy="20" r="1.4" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <strong class="dt-name">Wi-Fi</strong>
+          <span class="dt-pill soon">Yakında Gelecek</span>
+        </button>
+        <button type="button" class="duel-transport-tile is-bt" id="btn-duel-pick-bt">
+          <div class="dt-icon-wrap bt">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/>
+            </svg>
+          </div>
+          <strong class="dt-name">Bluetooth</strong>
+          <span class="dt-pill ready">Bağlan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLUETOOTH 1v1 CONNECTION MODAL (CLEAN BUTTON-ONLY HUB) -->
+  <div id="duel-modal" class="modal-overlay">
+    <div class="modal-card duel-hub-card">
+      <div class="modal-hdr">
+        <div style="display:flex;align-items:center;gap:7px">
+          <button type="button" class="icon-btn" id="btn-duel-back" aria-label="Geri" style="width:30px;height:30px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <div class="modal-title">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--accent,#2563EB)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/></svg>
+            <span>Bluetooth 1v1</span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="btn-duel-cancel" style="width:30px;height:30px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      </div>
+
+      <div class="duel-btn-grid">
+        <button type="button" class="duel-action-tile host" id="btn-duel-host">
+          <span class="dat-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+              <path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/>
+            </svg>
+          </span>
+          <strong>Oda Kur</strong>
+        </button>
+        <button type="button" class="duel-action-tile join" id="btn-duel-scan">
+          <span class="dat-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              <path d="M11 8v6M8 11h6"/>
+            </svg>
+          </span>
+          <strong>Odaya Katıl</strong>
+        </button>
+      </div>
+
+      <div id="duel-status-box" class="duel-status-box" style="display:none"></div>
+      <div id="duel-device-list" class="col" style="display:none;max-height:132px;overflow-y:auto;margin-bottom:8px"></div>
+
+      <div class="duel-sub-actions">
+        <button type="button" class="duel-pill-btn demo" id="btn-duel-sim">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4"/><circle cx="9.5" cy="13" r="1.2" fill="currentColor"/><circle cx="14.5" cy="13" r="1.2" fill="currentColor"/></svg>
+          <span>Demo Rakip</span>
+        </button>
+        <button type="button" class="duel-pill-btn rank" id="btn-duel-open-lb">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M6 4h12v4.5a6 6 0 0 1-12 0V4z"/><path d="M12 14.5v5M8 20h8" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span>Sıralama</span>
+          <strong class="duel-trophy-mini" id="duel-modal-trophies">0</strong>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1v1 WAITING LOBBY MODAL (CHARACTERS, STATS, HOST SETTINGS, DUAL READY-UP) -->
+  <div id="duel-lobby-modal" class="modal-overlay">
+    <div class="modal-card duel-lobby-card">
+      <div class="modal-hdr">
+        <div class="modal-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent,#2563EB)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/></svg>
+          <span>1v1 Bekleme Lobisi</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="lvl-chip" id="dl-role-badge" style="background:#2563EB">Kurucu</span>
+          <button type="button" class="icon-btn" id="btn-dl-leave" style="width:28px;height:28px" aria-label="Odadan Ayrıl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+        </div>
+      </div>
+
+      <div class="dl-vs-grid">
+        <div class="dl-player-card" id="dl-card-me">
+          <span class="dl-ready-badge" id="dl-me-ready">Bekliyor</span>
+          <div class="dl-hero-box" id="dl-me-hero"></div>
+          <strong class="dl-p-name" id="dl-me-name">Oyuncu</strong>
+          <div class="dl-trophy-chip" id="dl-me-trophies">0 Kupa</div>
+          <div class="dl-wl" id="dl-me-wl">0G • 0M</div>
+        </div>
+        <div class="dl-vs-pill">VS</div>
+        <div class="dl-player-card" id="dl-card-opp">
+          <span class="dl-ready-badge" id="dl-opp-ready">Bekliyor</span>
+          <div class="dl-hero-box" id="dl-opp-hero"></div>
+          <strong class="dl-p-name" id="dl-opp-name">Rakip</strong>
+          <div class="dl-trophy-chip" id="dl-opp-trophies">0 Kupa</div>
+          <div class="dl-wl" id="dl-opp-wl">0G • 0M</div>
+        </div>
+      </div>
+
+      <div class="dl-settings-panel">
+        <div class="dl-settings-hdr">
+          <span>Maç Ayarları</span>
+          <span class="dl-owner-tag" id="dl-settings-owner">Kurucu Belirliyor</span>
+        </div>
+
+        <div id="dl-host-controls">
+          <div class="g2" style="margin-bottom:6px">
+            <button type="button" class="sub-tab active" id="dl-pick-blast">BLAST 1v1</button>
+            <button type="button" class="sub-tab" id="dl-pick-fall">FALL 1v1</button>
+          </div>
+          <div class="g4" style="margin-bottom:6px">
+            <button type="button" class="sub-tab active" id="dl-blitz-off" style="padding:5px 2px;font-size:.66rem">Klasik</button>
+            <button type="button" class="sub-tab" id="dl-blitz-1+2" style="padding:5px 2px;font-size:.66rem">Blitz 1+2</button>
+            <button type="button" class="sub-tab" id="dl-blitz-2+3" style="padding:5px 2px;font-size:.66rem">Blitz 2+3</button>
+            <button type="button" class="sub-tab" id="dl-blitz-3+5" style="padding:5px 2px;font-size:.66rem">Blitz 3+5</button>
+          </div>
+          <div id="dl-bv-wrap" style="margin-bottom:6px">
+            <div class="g2">
+              <button type="button" class="sub-tab" id="dl-bv-static">Statik (Sabit)</button>
+              <button type="button" class="sub-tab active" id="dl-bv-dynamic">Değişken</button>
+            </div>
+          </div>
+          <div class="g3" id="dl-diff-grid" style="margin-bottom:6px">
+            <button type="button" class="sub-tab" id="dl-d-easy">Kolay</button>
+            <button type="button" class="sub-tab active" id="dl-d-medium">Orta</button>
+            <button type="button" class="sub-tab" id="dl-d-hard">Zor</button>
+            <button type="button" class="sub-tab" id="dl-d-custom" style="display:none">Özel</button>
+          </div>
+          <div id="dl-custom-obs-box" class="custom-obs-box" style="display:none">
+            <div class="custom-obs-hdr">
+              <span>Patlatılamaz Kutu</span>
+              <span class="lvl-chip" id="dl-obs-val" style="background:#0EA5E9">4 Engel • 1.22x</span>
+            </div>
+            <div class="custom-obs-row">
+              <button type="button" class="obs-step-btn" id="dl-obs-minus" aria-label="Azalt">-</button>
+              <input type="range" class="custom-obs-range" id="dl-obs-range" min="0" max="14" value="4" />
+              <button type="button" class="obs-step-btn" id="dl-obs-plus" aria-label="Artır">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="dl-guest-view" class="dl-guest-view" style="display:none">
+          <div class="dl-guest-row">
+            <span class="soft">Mod</span>
+            <strong id="dl-guest-mode">BLAST • Değişken</strong>
+          </div>
+          <div class="dl-guest-row">
+            <span class="soft">Zorluk</span>
+            <strong id="dl-guest-diff">Orta</strong>
+          </div>
+          <div class="dl-guest-note" id="dl-guest-detail">Kurucu ayar değiştirdiğinde otomatik güncellenir.</div>
+        </div>
+      </div>
+
+      <div id="dl-countdown" class="dl-countdown" style="display:none">MAÇ BAŞLIYOR: 3</div>
+
+      <div class="col" style="gap:7px">
+        <button type="button" class="btn btn-emerald" id="btn-dl-ready" style="width:100%;font-size:.9rem;padding:11px">HAZIRIM</button>
+        <button type="button" class="btn btn-neutral" id="btn-dl-exit" style="width:100%;font-size:.75rem;padding:7px">Odadan Ayrıl</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLUETOOTH 1v1 MATCH RESULT, TROPHY DELTA & MUTUAL REMATCH VOTING MODAL -->
+  <div id="duel-result-modal" class="modal-overlay">
+    <div class="modal-card" style="text-align:center">
+      <div id="dr-badge" class="tier-badge t-4" style="font-size:.72rem;padding:4px 12px;margin-bottom:6px">1v1 DÜELLO</div>
+      <div class="modal-title" style="justify-content:center;font-size:1.35rem;margin-bottom:5px" id="dr-title">GALİBİYET!</div>
+      <div class="soft" id="dr-sub" style="margin-bottom:8px">Rakibini geride bıraktın!</div>
+
+      <div class="dr-trophy-box" id="dr-trophy-box" style="display:none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M6 4h12v4.5a6 6 0 0 1-12 0V4z"/><path d="M12 14.5v5M8 20h8" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <div class="dr-trophy-info">
+          <strong id="dr-trophy-delta">+28 Kupa</strong>
+          <small id="dr-trophy-total">Sezon 1 • 28 Kupa (Bronz)</small>
+        </div>
+        <span class="lvl-chip" id="dr-league-chip" style="background:#D97706">Bronz</span>
+      </div>
+
+      <div class="g2" style="margin-bottom:9px">
+        <div class="stat-box">
+          <div class="soft" style="font-weight:800" id="dr-my-lbl">SEN</div>
+          <div class="stat-v" id="dr-my-score">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="soft" style="font-weight:800" id="dr-opp-lbl">RAKİP</div>
+          <div class="stat-v" style="color:var(--accent,#2563EB)" id="dr-opp-score">0</div>
+        </div>
+      </div>
+      <div class="duel-record-strip" id="dr-record-strip">1v1 Skorun: 0 Galibiyet • 0 Mağlubiyet</div>
+
+      <div id="dr-vote-box" class="dr-vote-box" style="display:none">
+        <div class="dr-vote-hdr">
+          <strong id="dr-vote-title">Tekrar 1v1 Oylaması</strong>
+          <span class="dr-vote-timer" id="dr-vote-timer">15s</span>
+        </div>
+        <div class="prog-track" style="height:6px;margin-bottom:7px"><div class="prog-fill" id="dr-vote-bar" style="width:100%;background:linear-gradient(90deg,#16A34A,#38BDF8)"></div></div>
+        <div class="dr-vote-pills">
+          <span class="dr-vp" id="dr-vote-me">Sen: Bekliyor</span>
+          <span class="dr-vp" id="dr-vote-opp">Rakip: Bekliyor</span>
+        </div>
+        <div class="g2" id="dr-vote-actions" style="margin-top:8px">
+          <button type="button" class="btn btn-emerald" id="btn-dr-vote-accept" style="padding:8px;font-size:.76rem">Kabul Et</button>
+          <button type="button" class="btn btn-crimson" id="btn-dr-vote-decline" style="padding:8px;font-size:.76rem">Reddet</button>
+        </div>
+      </div>
+
+      <div class="col" id="dr-default-actions" style="margin-top:10px">
+        <button type="button" class="btn btn-emerald" id="btn-dr-rematch">Yeniden 1v1 (Oylama Başlat)</button>
+        <button type="button" class="btn btn-neutral" id="btn-dr-home" data-i18n="home">Ana Menü</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL SEASONAL TROPHY LEADERBOARD MODAL -->
+  <div id="leaderboard-modal" class="modal-overlay">
+    <div class="modal-card lb-modal-card">
+      <div class="modal-hdr">
+        <div class="modal-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M6 4h12v4.5a6 6 0 0 1-12 0V4z"/><path d="M12 14.5v5M8 20h8" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span>Global Kupa Sıralaması</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="lvl-chip" id="lb-season-chip" style="background:#D97706">Sezon 1</span>
+          <button type="button" class="icon-btn" data-close-modal="leaderboard-modal" style="width:28px;height:28px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+        </div>
+      </div>
+
+      <div class="lb-season-banner">
+        <div class="lb-sb-top">
+          <div>
+            <div style="font-size:.65rem;font-weight:800;opacity:.85">SINIRSIZ KUPA • SEZONLUK SIFIRLANIR</div>
+            <strong style="font-family:var(--font-display);font-size:1.15rem" id="lb-my-trophies">0 Kupa</strong>
+            <span class="lb-league-pill" id="lb-my-league">Bronz</span>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:.62rem;opacity:.82">Sezon Bitişi</div>
+            <strong style="font-size:.82rem;color:#FDE047" id="lb-countdown">7g 12s</strong>
+          </div>
+        </div>
+        <div class="lb-sb-meta">
+          <span id="lb-my-best">En Yüksek: 0</span>
+          <span id="lb-my-wl">Sezon: 0G • 0M</span>
+        </div>
+      </div>
+
+      <div class="lb-list" id="lb-list"></div>
+      <div class="lb-my-footer" id="lb-my-footer"></div>
+    </div>
+  </div>
+
+  <div id="reset-modal" class="modal-overlay">
+    <div class="modal-card" style="text-align:center">
+      <div class="modal-title" style="justify-content:center;margin-bottom:10px" data-i18n="resetData">Verileri Sıfırla</div>
+      <p class="soft" style="margin-bottom:12px">Tüm ilerleme, kozmetik ve rekorlar silinecek.</p>
+      <div class="col">
+        <button type="button" class="btn btn-crimson" id="btn-confirm-reset" data-i18n="confirm">Onayla</button>
+        <button type="button" class="btn btn-neutral" data-close-modal="reset-modal" data-i18n="cancel">İptal</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

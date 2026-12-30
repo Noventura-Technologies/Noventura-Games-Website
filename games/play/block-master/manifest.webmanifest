@@ -1,0 +1,25 @@
+{
+  "name": "Block Master",
+  "short_name": "Block Master",
+  "description": "Block Master by GammaGames (GG) - Block Puzzle, Blitz Chess-Clock & 1v1 Bluetooth Duel Game",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F2040",
+  "theme_color": "#0F2040",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

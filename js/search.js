@@ -17,11 +17,11 @@
         keywords: 'block master oyun beta blast fall 1v1 puzzle bulmaca arcade indir apk',
       },
       {
-        title: `${t('demoEyebrow')} — Block Master`,
+        title: `${t('btnPlayBrowser')} — Block Master`,
         desc: t('demoLead'),
         tag: 'Block Master',
-        href: resolvePath('games/block-master.html#canli-demo'),
-        keywords: 'canlı demo oyna blast fall 1v1 önizleme oynanış',
+        href: resolvePath('games/block-master-play.html'),
+        keywords: 'tarayıcıda oyna play in browser oyna dene blast fall 1v1 block master',
       },
       {
         title: t('newsSectionEyebrow'),
@@ -169,7 +169,7 @@
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
           </svg>
-          <input type="search" id="gamma-search-input" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Oyun, canlı demo, Beta indir, 1v1, SSS ara..." />
+          <input type="search" id="gamma-search-input" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Oyun, tarayıcıda oyna, Beta indir, 1v1, SSS ara..." />
           <button type="button" class="modal-close" id="gamma-search-close" aria-label="Kapat">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>

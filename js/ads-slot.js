@@ -491,9 +491,9 @@
       const transitionTarget =
         isAction || slide.externalDownload
           ? ''
-          : slide.href.includes('block-master') && !slide.href.includes('#')
+          : slide.href.endsWith('block-master.html')
             ? 'data-card-transition="block-master"'
-            : slide.href.includes('roadmap') && !slide.href.includes('#')
+            : slide.href.endsWith('roadmap.html')
               ? 'data-card-transition="roadmap"'
               : '';
 
@@ -607,173 +607,99 @@
   });
 
   /* ========================================================================
-     3. Editorial News, Announcements & Site Briefing Hub ([data-newsroom-mount])
-        Pure informational section (NOT an ad): filters + living 60fps 3D
-        featured briefing stage + interactive story selector strip below.
+     3. Dismissible Theme-Native Site & Game News Strip ([data-newsroom-mount])
+        Clean, minimal rotating studio & site news bar matching every theme,
+        removable anytime via the × button.
      ======================================================================== */
+  const NEWS_DISMISS_KEY = 'ng_news_strip_dismissed';
   const newsMounts = Array.from(document.querySelectorAll('[data-newsroom-mount]'));
   const newsCfg = window.GAMMA_CONFIG?.newsroom;
   const allNewsItems = newsCfg?.items || [];
-  const NEWS_ROTATE_MS = newsCfg?.rotationIntervalMs || 8200;
+  const NEWS_ROTATE_MS = 6800;
 
   newsMounts.forEach((mountEl) => {
     if (!allNewsItems.length) return;
+    const sectionEl = mountEl.closest('.newsroom-section');
 
-    let filterCat = 'all'; // 'all' | 'news' | 'site'
+    let dismissed = false;
+    try {
+      dismissed = sessionStorage.getItem(NEWS_DISMISS_KEY) === '1';
+    } catch { /* ignore */ }
+
+    if (dismissed) {
+      sectionEl?.classList.add('is-dismissed');
+      return;
+    }
+
     let idx = 0;
     let paused = false;
     let timer = null;
-    let currentCanvasInst = null;
 
-    function getVisibleItems() {
-      if (filterCat === 'all') return allNewsItems;
-      return allNewsItems.filter((item) => item.category === filterCat);
-    }
+    function renderStrip() {
+      if (dismissed) return;
+      const item = allNewsItems[idx % allNewsItems.length];
+      const href = resolvePath(item.href);
+      const isAction = Boolean(item.action);
+      const titleText = t(item.titleKey);
+      const descText = t(item.descKey);
+      const cueText = t(item.cueKey);
 
-    function cleanupCanvas() {
-      if (currentCanvasInst) {
-        activeCanvases.delete(currentCanvasInst);
-        currentCanvasInst = null;
-      }
-    }
-
-    function renderNewsroom() {
-      cleanupCanvas();
-      const items = getVisibleItems();
-      if (!items.length) return;
-      if (idx >= items.length) idx = 0;
-
-      const active = items[idx];
-      const href = resolvePath(active.href);
-      const isAction = Boolean(active.action);
-      const imgSrc = active.imagePath ? resolvePath(active.imagePath) : '';
-      const imgPos = active.imagePos || 'center center';
-      const titleText = t(active.titleKey);
-      const descText = t(active.descKey);
-      const cueText = t(active.cueKey);
-
-      const transitionTarget =
-        isAction
-          ? ''
-          : active.href.includes('block-master') && !active.href.includes('#')
-            ? 'data-card-transition="block-master"'
-            : active.href.includes('roadmap') && !active.href.includes('#')
-              ? 'data-card-transition="roadmap"'
-              : '';
-
-      const stageInnerHtml = `
-        ${imgSrc ? `<img src="${imgSrc}" alt="" class="promo-bg-img" style="object-position:${imgPos}" aria-hidden="true" />` : ''}
-        <canvas class="ad-live-canvas" aria-hidden="true"></canvas>
-        <div class="promo-bg-scrim news-hero-scrim" aria-hidden="true"></div>
-        <div class="container news-hero-inner">
-          <div class="news-hero-copy">
-            <div class="news-hero-meta" style="--slide-accent:${active.accent}">
-              <span class="ad-tag-bar" aria-hidden="true"></span>
-              <span class="news-hero-tag">${t(active.tagKey)}</span>
-              <span class="promo-meta-dot" aria-hidden="true">&middot;</span>
-              <span class="news-hero-status">${t(active.statusKey)}</span>
-            </div>
-            <h3 class="news-hero-title">${titleText}</h3>
-            <p class="news-hero-desc">${descText}</p>
-            <div class="ad-inline-cue news-inline-cue" style="--slide-accent:${active.accent}">
-              <span>${cueText}</span>
-              <svg class="ad-cue-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-        <div class="ad-foreground-sheen" aria-hidden="true"></div>
-      `;
-
-      const hitHtml = isAction
-        ? `<button type="button" class="news-hero-hit" data-news-action="${active.action}" aria-label="${titleText} — ${cueText}">${stageInnerHtml}</button>`
-        : `<a href="${href}" ${transitionTarget} class="news-hero-hit" aria-label="${titleText} — ${cueText}">${stageInnerHtml}</a>`;
+      const contentOpen = isAction
+        ? `<button type="button" class="ng-news-link" data-news-action="${item.action}">`
+        : `<a href="${href}" class="ng-news-link">`;
+      const contentClose = isAction ? '</button>' : '</a>';
 
       mountEl.innerHTML = `
         <div class="container">
-          <div class="newsroom-head">
-            <div>
-              <div class="eyebrow">${t('newsSectionEyebrow')}</div>
-              <h2 class="newsroom-heading">${t('newsSectionTitle')}</h2>
-            </div>
-            <div class="news-filter-pills" role="tablist" aria-label="${t('newsSectionEyebrow')}">
-              <button type="button" role="tab" aria-selected="${filterCat === 'all'}" class="news-filter-pill ${filterCat === 'all' ? 'active' : ''}" data-news-filter="all">${t('nsFilterAll')}</button>
-              <button type="button" role="tab" aria-selected="${filterCat === 'news'}" class="news-filter-pill ${filterCat === 'news' ? 'active' : ''}" data-news-filter="news">${t('newsFilterNews')}</button>
-              <button type="button" role="tab" aria-selected="${filterCat === 'site'}" class="news-filter-pill ${filterCat === 'site' ? 'active' : ''}" data-news-filter="site">${t('newsFilterSite')}</button>
-            </div>
-          </div>
-        </div>
+          <div class="ng-news-bar${paused ? ' is-paused' : ''}" style="--rot-ms:${NEWS_ROTATE_MS}ms" role="region" aria-label="${t('newsSectionEyebrow')}">
+            <span class="ng-news-badge">
+              <span class="ng-news-dot" aria-hidden="true"></span>
+              <span>${t(item.tagKey)}</span>
+            </span>
 
-        <div class="news-hero-stage" data-news-slide="${active.id}" style="--rot-ms:${NEWS_ROTATE_MS}ms">
-          ${hitHtml}
-          <div class="news-nav-controls" aria-label="${t('newsSectionEyebrow')}">
-            <button type="button" class="news-nav-btn" data-news-dir="-1" aria-label="${t('newsPrevLabel')}" title="${t('newsPrevLabel')}">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <span class="news-nav-counter">${String(idx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}</span>
-            <button type="button" class="news-nav-btn" data-news-dir="1" aria-label="${t('newsNextLabel')}" title="${t('newsNextLabel')}">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-        </div>
+            ${contentOpen}
+              <span class="ng-news-title-row">
+                <span class="ng-news-title">${titleText}</span>
+                <span class="ng-news-cue">${cueText} &#8599;</span>
+              </span>
+              <span class="ng-news-desc">${descText}</span>
+            ${contentClose}
 
-        <div class="container">
-          <div class="news-story-strip" role="tablist" aria-label="${t('newsSectionEyebrow')}">
-            ${items
-              .map(
-                (item, i) => `
-              <button
-                type="button"
-                role="tab"
-                aria-selected="${i === idx}"
-                class="news-story-tab ${i === idx ? 'is-active' : ''}"
-                data-news-pick="${i}"
-                style="--slide-accent:${item.accent};--rot-ms:${NEWS_ROTATE_MS}ms"
-              >
-                <span class="news-tab-progress" aria-hidden="true"><span></span></span>
-                <span class="news-tab-meta">
-                  <span class="news-tab-tag">${t(item.tagKey)}</span>
-                  <span class="news-tab-idx">${String(i + 1).padStart(2, '0')}</span>
-                </span>
-                <span class="news-tab-title">${t(item.shortTitleKey)}</span>
-              </button>`
-              )
-              .join('')}
+            <div class="ng-news-actions">
+              <div class="ng-news-dots" role="tablist" aria-label="${t('newsSectionEyebrow')}">
+                ${allNewsItems.map((_, i) => `
+                  <button type="button" role="tab" aria-selected="${i === idx}" class="ng-news-dot-btn${i === idx ? ' is-active' : ''}" data-news-pick="${i}" aria-label="${i + 1} / ${allNewsItems.length}"></button>
+                `).join('')}
+              </div>
+              <button type="button" class="ng-news-ctrl" data-news-dir="-1" aria-label="${t('newsPrevLabel')}" title="${t('newsPrevLabel')}">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="ng-news-ctrl" data-news-dir="1" aria-label="${t('newsNextLabel')}" title="${t('newsNextLabel')}">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="ng-news-ctrl ng-news-dismiss" id="ng-news-dismiss" aria-label="${t('newsDismissLabel')}" title="${t('newsDismissLabel')}">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+
+            <div class="ng-news-progress" aria-hidden="true"><span></span></div>
           </div>
         </div>
       `;
 
-      const stageEl = mountEl.querySelector('.news-hero-stage');
-      attachParallax(stageEl);
-      currentCanvasInst = registerCanvas(mountEl.querySelector('.ad-live-canvas'), active.visual, true, stageEl);
-
-      mountEl.querySelectorAll('[data-news-filter]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const next = btn.getAttribute('data-news-filter') || 'all';
-          if (filterCat === next) return;
-          filterCat = next;
-          idx = 0;
-          renderNewsroom();
-          resetNewsTimer();
-        });
-      });
-
-      mountEl.querySelectorAll('[data-news-pick]').forEach((tab) => {
-        tab.addEventListener('click', () => {
-          idx = Number(tab.getAttribute('data-news-pick')) || 0;
-          renderNewsroom();
+      mountEl.querySelectorAll('[data-news-pick]').forEach((dot) => {
+        dot.addEventListener('click', () => {
+          idx = Number(dot.getAttribute('data-news-pick')) || 0;
+          renderStrip();
           resetNewsTimer();
         });
       });
 
       mountEl.querySelectorAll('[data-news-dir]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
+        btn.addEventListener('click', () => {
           const dir = Number(btn.getAttribute('data-news-dir')) || 1;
-          const total = getVisibleItems().length;
-          idx = (idx + dir + total) % total;
-          renderNewsroom();
+          idx = (idx + dir + allNewsItems.length) % allNewsItems.length;
+          renderStrip();
           resetNewsTimer();
         });
       });
@@ -783,35 +709,41 @@
         if (act === 'open-drawer') window.GAMMA_NAV?.openDrawer?.();
         if (act === 'open-a11y') window.GAMMA_A11Y?.open?.();
       });
+
+      mountEl.querySelector('#ng-news-dismiss')?.addEventListener('click', () => {
+        dismissed = true;
+        if (timer) clearInterval(timer);
+        try { sessionStorage.setItem(NEWS_DISMISS_KEY, '1'); } catch { /* ignore */ }
+        sectionEl?.classList.add('is-dismissed');
+      });
     }
 
     function resetNewsTimer() {
       if (timer) clearInterval(timer);
+      if (dismissed) return;
       timer = setInterval(() => {
-        if (paused || window.GAMMA_A11Y?.isReducedMotion?.()) return;
-        const total = getVisibleItems().length;
-        if (total <= 1) return;
-        idx = (idx + 1) % total;
-        renderNewsroom();
+        if (paused || dismissed || window.GAMMA_A11Y?.isReducedMotion?.()) return;
+        idx = (idx + 1) % allNewsItems.length;
+        renderStrip();
       }, NEWS_ROTATE_MS);
     }
 
     mountEl.addEventListener('mouseenter', () => {
       paused = true;
-      mountEl.classList.add('is-paused');
+      mountEl.querySelector('.ng-news-bar')?.classList.add('is-paused');
     });
     mountEl.addEventListener('mouseleave', () => {
       paused = false;
-      mountEl.classList.remove('is-paused');
+      mountEl.querySelector('.ng-news-bar')?.classList.remove('is-paused');
     });
     mountEl.addEventListener('focusin', () => { paused = true; });
     mountEl.addEventListener('focusout', () => { paused = false; });
 
-    renderNewsroom();
+    renderStrip();
     resetNewsTimer();
 
     if (window.GAMMA_I18N) {
-      window.GAMMA_I18N.onChange(renderNewsroom);
+      window.GAMMA_I18N.onChange(renderStrip);
     }
   });
 })();
