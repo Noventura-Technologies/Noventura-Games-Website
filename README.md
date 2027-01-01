@@ -2,7 +2,7 @@
 
 **Noventura Games (NG)** oyun stüdyosunun resmi web sitesi deposudur.
 
-- **Canlı Site (GitHub Pages):** https://noventura-technologies.github.io/Noventura-Games-Website/
+- **Canlı Site (GitHub Pages):** https://noventura-technologies.github.io/Noventura-Games/
 - **İletişim:** noventuratechnologies@googlegroups.com
 
 ## Özellikler
