@@ -1,4 +1,4 @@
 # Block Master — Authorized Digital Sellers (app-ads.txt)
 # Host this file at the root of your developer website listed in Google Play Console:
 # https://YOUR-DOMAIN.com/app-ads.txt
-google.com, pub-2366710804294142, DIRECT, f08c47fec0942fa0
+google.com, pub-2634685111358608, DIRECT, f08c47fec0942fa0
